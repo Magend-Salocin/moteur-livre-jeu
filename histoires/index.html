@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17251f">
+  <title>Histoires — Livre-jeu</title>
+  <link rel="stylesheet" href="../moteur/styles.css">
+  <script src="catalog.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./">Histoires</a>
+    <a class="button button-quiet" href="../moteur/">Ouvrir le moteur</a>
+  </header>
+  <main class="layout catalog-layout">
+    <section class="reader">
+      <p class="eyebrow">Bibliothèque</p>
+      <h1>Choisir une histoire</h1>
+      <p class="page-text">Chaque histoire reste dans son propre dossier. Son contenu n'est pas mélangé au moteur.</p>
+      <div id="story-list" class="story-list" aria-live="polite"></div>
+      <p id="catalog-error" class="status" role="status" hidden></p>
+    </section>
+  </main>
+</body>
+</html>

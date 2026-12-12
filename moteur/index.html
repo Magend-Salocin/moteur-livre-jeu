@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17251f">
+  <title>Lecteur de livre-jeu</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a id="brand-link" class="brand" href="./" aria-label="Accueil du lecteur">Livre-jeu</a>
+    <div class="top-actions">
+      <button id="open-menu-button" class="button button-quiet" type="button" aria-haspopup="dialog" hidden>Menu</button>
+    </div>
+  </header>
+
+  <dialog id="game-menu" class="game-menu" aria-labelledby="menu-title">
+    <div class="menu-shell">
+      <header class="menu-header">
+        <h2 id="menu-title">Menu de l’aventure</h2>
+        <button id="close-menu-button" class="button button-quiet" type="button" aria-label="Fermer le menu">Fermer</button>
+      </header>
+      <nav class="menu-tabs" aria-label="Fiche, carte et inventaire">
+        <button class="menu-tab" type="button" data-menu-view="character" aria-pressed="true">Personnage</button>
+        <button class="menu-tab" type="button" data-menu-view="map" aria-pressed="false">Carte</button>
+        <button class="menu-tab" type="button" data-menu-view="inventory" aria-pressed="false">Inventaire</button>
+        <button class="menu-tab" type="button" data-menu-view="spells" aria-pressed="false" hidden>Grimoire</button>
+      </nav>
+      <section id="menu-view" class="menu-view" aria-live="polite"></section>
+      <footer class="menu-footer">
+        <button id="menu-restart-button" class="button button-quiet" type="button">Recommencer</button>
+      </footer>
+    </div>
+  </dialog>
+
+  <main class="layout">
+    <section id="loading-state" class="reader app-state" role="status">
+      <p class="eyebrow">Livre-jeu</p>
+      <p>Chargement de l’histoire…</p>
+    </section>
+    <section id="app-error" class="reader app-state" role="alert" hidden>
+      <h1>Impossible d’ouvrir cette histoire</h1>
+      <p id="app-error-message"></p>
+      <button id="retry-button" class="button button-primary" type="button">Réessayer</button>
+    </section>
+    <section id="character-setup" class="reader character-setup" hidden>
+      <p class="eyebrow">Nouvelle aventure</p>
+      <h1>Créer ton personnage</h1>
+      <p id="setup-intro" class="page-text">Choisis ton profil. Les caractéristiques seront déterminées par les dés.</p>
+      <div id="setup-message" class="status" role="status" hidden></div>
+      <form id="character-form">
+        <label class="form-field" for="player-name">Nom du personnage</label>
+        <input id="player-name" name="name" maxlength="40" autocomplete="given-name" value="Aventurier">
+        <fieldset id="class-options" class="class-options">
+          <legend>Mode de jeu</legend>
+          <label><input type="radio" name="classMode" value="warrior" checked> Guerrier — jeu sans magie</label>
+          <label><input type="radio" name="classMode" value="sorcerer"> Sorcier — combat et magie</label>
+        </fieldset>
+        <fieldset id="spell-selection" class="spell-selection" hidden>
+          <legend>Choisis jusqu’à six formules</legend>
+          <p>Les formules disponibles sont définies dans le fichier de scénario.</p>
+          <div id="spell-choices" class="spell-choices"></div>
+        </fieldset>
+        <button class="button button-primary" type="submit">Lancer les dés et commencer</button>
+      </form>
+    </section>
+
+    <section id="reader" class="reader" aria-live="polite" hidden>
+      <p id="game-title" class="eyebrow">Chargement…</p>
+      <p id="save-indicator" class="save-indicator" hidden></p>
+      <div id="status-message" class="status" role="status" hidden></div>
+      <article id="page-content" class="page-content"></article>
+      <section id="magic-panel" class="magic-panel" aria-label="Formules magiques" hidden></section>
+      <section id="combat-panel" class="combat-panel" aria-label="Combat" hidden></section>
+      <nav class="navigation" aria-label="Navigation dans l'aventure">
+        <button id="back-button" class="button button-quiet" type="button" disabled>Page précédente</button>
+      </nav>
+    </section>
+
+  </main>
+</body>
+</html>

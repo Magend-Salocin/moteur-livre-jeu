@@ -1,0 +1,166 @@
+{
+  "id": "histoire01",
+  "title": "La Cartographe des marées",
+  "status": "brouillon-original-a-remanier",
+  "format": "histoire-independante-v1",
+  "start": "place",
+  "player": {
+    "name": "Voyageur",
+    "inventory": []
+  },
+  "statLabels": {
+    "habilete": "Habileté",
+    "endurance": "Endurance",
+    "chance": "Chance"
+  },
+  "rules": {
+    "character": {
+      "allowSorcerer": false
+    }
+  },
+  "spells": [],
+  "pages": {
+    "place": {
+      "title": "La place aux boussoles",
+      "category": "rencontre",
+      "text": "Depuis trois nuits, le phare de Nacreval éclaire la mer sans projeter de lumière sur la côte. Les habitants n'arrivent plus à retrouver les chemins qu'ils connaissent depuis toujours. Eline, apprentie cartographe, te demande de l'aider à rallumer l'ancien accordeur enfoui sous la station des marées.",
+      "choices": [
+        {
+          "label": "Chercher du matériel sur le quai.",
+          "target": "quai"
+        },
+        {
+          "label": "Passer par l'atelier des cartes.",
+          "target": "atelier"
+        },
+        {
+          "label": "Partir directement vers la station.",
+          "target": "station"
+        }
+      ]
+    },
+    "quai": {
+      "title": "Le quai des réparateurs",
+      "category": "exploration",
+      "text": "Maël, qui entretient les bouées, te prête une corde tressée capable de résister à l'eau salée. Il ne peut pas t'accompagner : la marée a déjà commencé à monter.",
+      "choices": [
+        {
+          "label": "Prendre la corde et rejoindre la station.",
+          "target": "station",
+          "effects": [
+            {
+              "type": "item",
+              "operation": "add",
+              "value": "Corde tressée"
+            }
+          ]
+        }
+      ]
+    },
+    "atelier": {
+      "title": "L'atelier des cartes",
+      "category": "exploration",
+      "text": "Eline te donne une craie bleu pâle. Elle marque les surfaces où l'encre des cartes anciennes s'efface au contact de l'humidité.",
+      "choices": [
+        {
+          "label": "Prendre la craie et rejoindre la station.",
+          "target": "station",
+          "effects": [
+            {
+              "type": "item",
+              "operation": "add",
+              "value": "Craie bleue"
+            }
+          ]
+        }
+      ]
+    },
+    "station": {
+      "title": "La station des marées",
+      "category": "exploration",
+      "text": "La porte de la station est ouverte, mais l'escalier inférieur est noyé. Une roue de maintenance tourne lentement sous l'eau tandis que des traits lumineux apparaissent sur la pierre.",
+      "choices": [
+        {
+          "label": "Descendre en s'assurant avec la corde.",
+          "target": "galerie",
+          "requires": {
+            "operator": "hasItem",
+            "item": "Corde tressée"
+          }
+        },
+        {
+          "label": "Repérer les marques sèches et suivre la craie.",
+          "target": "galerie",
+          "requires": {
+            "operator": "hasItem",
+            "item": "Craie bleue"
+          }
+        },
+        {
+          "label": "Observer le mécanisme avant de t'engager.",
+          "target": "galerie"
+        }
+      ]
+    },
+    "galerie": {
+      "title": "La galerie immergée",
+      "category": "exploration",
+      "text": "Au-delà de l'escalier, le bruit des vagues s'interrompt. Une vibration régulière traverse les murs et semble venir d'une salle ronde, plus bas. Sur le chemin du retour, l'eau continue de monter.",
+      "choices": [
+        {
+          "label": "Suivre la vibration jusqu'à sa source.",
+          "target": "accordeur"
+        },
+        {
+          "label": "Remonter et avertir Eline.",
+          "target": "retour"
+        }
+      ]
+    },
+    "accordeur": {
+      "title": "L'accordeur de pierre",
+      "category": "decision",
+      "text": "Au centre de la salle repose un instrument de pierre parcouru de fines lignes lumineuses. Il ne semble pas cassé : trois marques indiquent plutôt qu'il attend une note, un geste ou une décision.",
+      "choices": [
+        {
+          "label": "Tracer un nouveau repère et relancer l'instrument.",
+          "target": "phare",
+          "requires": {
+            "operator": "hasItem",
+            "item": "Craie bleue"
+          }
+        },
+        {
+          "label": "Détacher le petit diapason de cuivre et le rapporter.",
+          "target": "diapason",
+          "requires": {
+            "operator": "hasItem",
+            "item": "Corde tressée"
+          }
+        },
+        {
+          "label": "Écouter la vibration et répondre par une note.",
+          "target": "phare"
+        }
+      ]
+    },
+    "phare": {
+      "title": "Le phare retrouve son éclat",
+      "category": "fin",
+      "text": "La vibration s'accorde au grondement de la mer. Une lueur douce glisse sur les falaises et révèle les sentiers sans les figer sur une seule carte. À Nacreval, les habitants peuvent de nouveau choisir leur route.",
+      "ending": "espoir"
+    },
+    "diapason": {
+      "title": "Un son à garder",
+      "category": "fin",
+      "text": "Le diapason tient dans ta paume et vibre encore. Le phare reste silencieux, mais son rythme est désormais assez clair pour qu'Eline puisse étudier le phénomène et chercher une solution sans danger pour le village.",
+      "ending": "mystere"
+    },
+    "retour": {
+      "title": "La marée monte",
+      "category": "fin",
+      "text": "Tu retrouves Eline avant que l'eau n'envahisse la station. Elle écoute ton récit et commence à préparer une nouvelle expédition, cette fois avec les outils nécessaires.",
+      "ending": "repli"
+    }
+  }
+}

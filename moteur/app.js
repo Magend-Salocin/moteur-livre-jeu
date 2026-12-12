@@ -1,0 +1,854 @@
+"use strict";
+
+const requestedScenario = new URLSearchParams(window.location.search).get("scenario");
+const DATA_URL = requestedScenario || "content/demo.json";
+
+const elements = {
+  loading: document.getElementById("loading-state"),
+  appError: document.getElementById("app-error"),
+  appErrorMessage: document.getElementById("app-error-message"),
+  retry: document.getElementById("retry-button"),
+  setup: document.getElementById("character-setup"),
+  setupIntro: document.getElementById("setup-intro"),
+  classOptions: document.getElementById("class-options"),
+  form: document.getElementById("character-form"),
+  setupMessage: document.getElementById("setup-message"),
+  playerName: document.getElementById("player-name"),
+  spellSelection: document.getElementById("spell-selection"),
+  spellChoices: document.getElementById("spell-choices"),
+  reader: document.getElementById("reader"),
+  title: document.getElementById("game-title"),
+  saveIndicator: document.getElementById("save-indicator"),
+  status: document.getElementById("status-message"),
+  page: document.getElementById("page-content"),
+  magic: document.getElementById("magic-panel"),
+  combat: document.getElementById("combat-panel"),
+  back: document.getElementById("back-button"),
+  menuRestart: document.getElementById("menu-restart-button"),
+  openMenu: document.getElementById("open-menu-button"),
+  closeMenu: document.getElementById("close-menu-button"),
+  brand: document.getElementById("brand-link"),
+  menu: document.getElementById("game-menu"),
+  menuView: document.getElementById("menu-view"),
+  menuTabs: document.querySelectorAll("[data-menu-view]")
+};
+
+let game;
+let state;
+let storageKey;
+let activeMenuView = "character";
+
+function showError(message) {
+  elements.status.textContent = message;
+  elements.status.hidden = false;
+}
+
+function clearError() {
+  elements.status.textContent = "";
+  elements.status.hidden = true;
+}
+
+function validateGame(data) {
+  if (!data || typeof data.title !== "string" || typeof data.start !== "string") {
+    throw new Error("Le fichier de jeu doit définir un titre et une page de départ.");
+  }
+  if (!data.player || !data.pages || typeof data.pages !== "object") {
+    throw new Error("Le fichier doit définir un personnage et ses pages.");
+  }
+  if (!data.pages[data.start]) {
+    throw new Error("La page de départ n'existe pas dans le fichier de jeu.");
+  }
+  const characterRules = data.rules?.character || {};
+  const sorcererAllowed = characterRules.allowSorcerer !== false;
+  const startingSpells = characterRules.startingSpells ?? 6;
+  if (!Array.isArray(data.spells)) data.spells = [];
+  if (sorcererAllowed && data.spells.length < startingSpells) {
+    throw new Error("Le scénario doit fournir au moins six formules pour le mode Sorcier.");
+  }
+
+  for (const [id, page] of Object.entries(data.pages)) {
+    if (page.type === "combat") {
+      if (!page.encounter || !page.encounter.name || !page.encounter.win || !page.encounter.lose) {
+        throw new Error(`La page ${id} a une configuration de combat incomplète.`);
+      }
+      if (!data.pages[page.encounter.win] || !data.pages[page.encounter.lose]) {
+        throw new Error(`La page ${id} référence une issue de combat inexistante.`);
+      }
+    } else {
+      for (const choice of page.choices || []) {
+        const targets = choice.testLuck
+          ? [choice.testLuck.luckyTarget, choice.testLuck.unluckyTarget]
+          : [choice.target];
+        for (const target of targets) {
+          if (!data.pages[target]) {
+            throw new Error(`La page ${id} référence la destination inexistante ${target}.`);
+          }
+        }
+      }
+    }
+  }
+  for (const spell of data.spells) {
+    if (typeof spell.code !== "string" || typeof spell.name !== "string" ||
+        !Number.isInteger(spell.cost) || spell.cost < 0) {
+      throw new Error("Chaque formule doit avoir un code, un nom et un coût d'Endurance valide.");
+    }
+  }
+}
+
+function newGameState() {
+  return {
+    pageId: game.start,
+    history: [],
+    visited: [game.start],
+    stats: {},
+    maxStats: {},
+    classMode: null,
+    playerName: game.player.name || "Aventurier",
+    learnedSpells: [],
+    provisions: 2,
+    setupComplete: false,
+    inventory: [...(game.player.inventory || [])],
+    combat: null
+  };
+}
+
+function saveState() {
+  try {
+    localStorage.setItem(storageKey, JSON.stringify(state));
+    elements.saveIndicator.textContent = "Progression sauvegardée sur cet appareil";
+    elements.saveIndicator.hidden = false;
+  } catch (error) {
+    elements.saveIndicator.hidden = true;
+    showError(`La progression n'a pas pu être enregistrée : ${error.message}`);
+  }
+}
+
+function loadState() {
+  try {
+    const saved = localStorage.getItem(storageKey);
+    if (!saved) return newGameState();
+
+    const parsed = JSON.parse(saved);
+    if (!game.pages[parsed.pageId] || !parsed.setupComplete || !parsed.stats || !Array.isArray(parsed.history) ||
+        !Array.isArray(parsed.inventory)) {
+      return newGameState();
+    }
+    parsed.history = parsed.history.filter(pageId => game.pages[pageId]);
+    parsed.visited = Array.isArray(parsed.visited)
+      ? parsed.visited.filter(pageId => game.pages[pageId])
+      : [...parsed.history, parsed.pageId];
+    if (!parsed.visited.includes(parsed.pageId)) parsed.visited.push(parsed.pageId);
+    parsed.learnedSpells = Array.isArray(parsed.learnedSpells)
+      ? parsed.learnedSpells.filter(code => (game.spells || []).some(spell => spell.code === code))
+      : [];
+    parsed.maxStats = parsed.maxStats || { ...parsed.stats };
+    parsed.provisions = Number.isInteger(parsed.provisions) ? parsed.provisions : 2;
+    return parsed;
+  } catch (error) {
+    showError(`La sauvegarde n'a pas pu être lue : ${error.message}`);
+    return newGameState();
+  }
+}
+
+function makeElement(tag, className, text) {
+  const element = document.createElement(tag);
+  if (className) element.className = className;
+  if (text !== undefined) element.textContent = text;
+  return element;
+}
+
+function renderMenu(view) {
+  activeMenuView = view;
+  for (const tab of elements.menuTabs) {
+    tab.setAttribute("aria-pressed", String(tab.dataset.menuView === view));
+  }
+  elements.menuView.replaceChildren();
+
+  if (view === "character") {
+    elements.menuView.append(
+      makeElement("p", "character-name", state.playerName),
+      makeElement("p", "character-role", state.classMode === "sorcerer" ? "Sorcier" : "Guerrier")
+    );
+    const stats = makeElement("dl", "stats menu-stats");
+    for (const [key, value] of Object.entries(state.stats)) {
+      const label = (game.statLabels && game.statLabels[key]) || key;
+      const max = state.maxStats[key];
+      stats.append(
+        makeElement("dt", "", label),
+        makeElement("dd", "", max === undefined ? String(value) : `${value} / ${max}`)
+      );
+    }
+    elements.menuView.append(stats);
+    elements.menuView.append(makeElement("p", "provisions-count", `Provisions : ${state.provisions} repas`));
+    return;
+  }
+
+  if (view === "inventory") {
+    elements.menuView.append(makeElement("h3", "", "Objets transportés"));
+    const list = makeElement("ul", "menu-inventory");
+    if (state.inventory.length === 0) {
+      list.append(makeElement("li", "inventory-empty", "Ton inventaire est vide."));
+    } else {
+      for (const item of state.inventory) list.append(makeElement("li", "", item));
+    }
+    elements.menuView.append(list);
+    return;
+  }
+
+  if (view === "spells") {
+    elements.menuView.append(makeElement("h3", "", "Formules apprises"));
+    const learned = (game.spells || []).filter(spell => state.learnedSpells.includes(spell.code));
+    if (learned.length === 0) {
+      elements.menuView.append(makeElement("p", "", "Aucune formule apprise."));
+      return;
+    }
+    const list = makeElement("ul", "menu-inventory");
+    for (const spell of learned) {
+      list.append(makeElement("li", "", `${spell.code} — ${spell.name} · ${spell.cost} END`));
+    }
+    elements.menuView.append(list);
+    return;
+  }
+
+  elements.menuView.append(
+    makeElement("h3", "", "Carte du parcours"),
+    makeElement("p", "map-description", "Pages déjà découvertes. Les choix de l’aventure déterminent la suite du chemin.")
+  );
+  const route = makeElement("ol", "journey-map");
+  const visited = new Set([game.start, ...(state.visited || []), state.pageId]);
+  for (const pageId of visited) {
+    const page = game.pages[pageId];
+    if (!page) continue;
+    const item = makeElement("li", pageId === state.pageId ? "map-node is-current" : "map-node");
+    item.append(makeElement("span", "map-node-title", page.title || `Page ${pageId}`));
+    item.append(makeElement("span", "map-node-status", pageId === state.pageId ? "Position actuelle" : "Découverte"));
+    route.append(item);
+  }
+  elements.menuView.append(route);
+}
+
+function checkRequirement(requirement) {
+  if (!requirement) return { allowed: true };
+  const value = state.stats[requirement.stat];
+  const target = requirement.value;
+  let allowed = false;
+
+  switch (requirement.operator) {
+    case "eq": allowed = value === target; break;
+    case "ne": allowed = value !== target; break;
+    case "gt": allowed = value > target; break;
+    case "gte": allowed = value >= target; break;
+    case "lt": allowed = value < target; break;
+    case "lte": allowed = value <= target; break;
+    case "hasItem": allowed = state.inventory.includes(requirement.item); break;
+    case "notHasItem": allowed = !state.inventory.includes(requirement.item); break;
+    default: throw new Error(`Condition inconnue : ${requirement.operator}`);
+  }
+
+  const label = (game.statLabels && game.statLabels[requirement.stat]) || requirement.stat;
+  const operators = {
+    eq: "=",
+    ne: "≠",
+    gt: ">",
+    gte: "≥",
+    lt: "<",
+    lte: "≤"
+  };
+  return {
+    allowed,
+    reason: requirement.item
+      ? `Objet requis : ${requirement.item}`
+      : `Requis : ${label} ${operators[requirement.operator] || requirement.operator} ${target}`
+  };
+}
+
+function applyEffects(effects) {
+  for (const effect of effects || []) {
+    if (effect.type === "stat") {
+      const current = state.stats[effect.key];
+      if (typeof current !== "number" || typeof effect.value !== "number") {
+        throw new Error(`Effet de caractéristique invalide : ${effect.key}`);
+      }
+      if (effect.operation === "set") state.stats[effect.key] = effect.value;
+      else if (effect.operation === "add") {
+        const maximum = state.maxStats[effect.key];
+        state.stats[effect.key] = maximum === undefined
+          ? state.stats[effect.key] + effect.value
+          : Math.min(maximum, state.stats[effect.key] + effect.value);
+      }
+      else throw new Error(`Opération de caractéristique inconnue : ${effect.operation}`);
+    } else if (effect.type === "item") {
+      if (effect.operation === "add" && !state.inventory.includes(effect.value)) {
+        state.inventory.push(effect.value);
+      } else if (effect.operation === "remove") {
+        state.inventory = state.inventory.filter(item => item !== effect.value);
+      } else if (effect.operation !== "add") {
+        throw new Error(`Opération d'inventaire inconnue : ${effect.operation}`);
+      }
+    } else {
+      throw new Error(`Type d'effet inconnu : ${effect.type}`);
+    }
+  }
+}
+
+function navigateTo(pageId) {
+  state.history.push(state.pageId);
+  state.pageId = pageId;
+  if (!state.visited.includes(pageId)) state.visited.push(pageId);
+  state.combat = null;
+  render();
+}
+
+function renderChoices(page) {
+  const list = makeElement("ul", "choices");
+  const choices = page.choices || [];
+  for (const choice of choices) {
+    const item = makeElement("li");
+    const result = checkRequirement(choice.requires);
+    const button = makeElement("button", "choice", choice.label);
+    button.type = "button";
+    button.disabled = !result.allowed;
+    button.addEventListener("click", () => {
+      try {
+        if (choice.testLuck) {
+          if (state.stats.chance <= 0) {
+            showError("Tu n'as plus de points de Chance.");
+            return;
+          }
+          const roll = rollD6(2);
+          const lucky = roll.total <= state.stats.chance;
+          state.stats.chance -= 1;
+          applyEffects(choice.effects);
+          state.lastMessage = `Test de Chance : ${roll.rolls.join(" + ")} = ${roll.total}. ${lucky ? "Chanceux." : "Malchanceux."}`;
+          navigateTo(lucky ? choice.testLuck.luckyTarget : choice.testLuck.unluckyTarget);
+          return;
+        }
+        applyEffects(choice.effects);
+        navigateTo(choice.target);
+      } catch (error) {
+        showError(error.message);
+      }
+    });
+    if (!result.allowed) {
+      button.append(makeElement("span", "choice-reason", result.reason));
+    }
+    item.append(button);
+    list.append(item);
+  }
+  if (choices.length === 0) {
+    list.append(makeElement("li", "empty-choices", "Aucun choix n'est disponible ici."));
+  }
+  elements.page.append(list);
+}
+
+function rollDice(count, sides) {
+  const rolls = [];
+  for (let index = 0; index < count; index += 1) {
+    rolls.push(Math.floor(Math.random() * sides) + 1);
+  }
+  return { rolls, total: rolls.reduce((sum, roll) => sum + roll, 0) };
+}
+
+function rollD6(count) {
+  return rollDice(count, game.rules?.dice?.sides || 6);
+}
+
+function getCharacterRules() {
+  const rules = game.rules?.character || {};
+  return {
+    warriorSkill: rules.warriorSkill || { dice: 1, bonus: 6 },
+    sorcererSkill: rules.sorcererSkill || { dice: 1, bonus: 4 },
+    endurance: rules.endurance || { dice: 2, bonus: 12 },
+    luck: rules.luck || { dice: 1, bonus: 6 },
+    startingProvisions: rules.startingProvisions ?? 2,
+    startingSpells: rules.startingSpells ?? 6,
+    allowSorcerer: rules.allowSorcerer !== false
+  };
+}
+
+function initCombat(page) {
+  if (state.combat && state.combat.pageId === state.pageId) return;
+  state.combat = {
+    pageId: state.pageId,
+    enemyStamina: page.encounter.endurance ?? page.encounter.stamina,
+    rounds: 0,
+    result: null,
+    log: "Le combat commence. Chaque combattant lance 2d6 et ajoute son Habileté.",
+    pendingLuck: null,
+    playerBonus: 0
+  };
+}
+
+function performCombatRound(page) {
+  const combat = state.combat;
+  const enemy = page.encounter;
+  const lines = [];
+  combat.rounds += 1;
+
+  const attackDice = game.rules?.combat?.attackDice || 2;
+  const playerRoll = rollD6(attackDice);
+  const enemyRoll = rollD6(attackDice);
+  const playerSkill = Number(state.stats.habilete || 0) + Number(combat.playerBonus || 0);
+  const enemySkill = Number(enemy.habilete ?? enemy.skill ?? 0);
+  const playerAttack = playerRoll.total + playerSkill;
+  const enemyAttack = enemyRoll.total + enemySkill;
+  lines.push(`Ton attaque : ${playerRoll.rolls.join(" + ")} + ${playerSkill} = ${playerAttack}.`);
+  lines.push(`Attaque adverse : ${enemyRoll.rolls.join(" + ")} + ${enemySkill} = ${enemyAttack}.`);
+  combat.playerBonus = 0;
+
+  if (playerAttack > enemyAttack) {
+    combat.pendingLuck = { kind: "attack", enemyName: enemy.name };
+    lines.push(`Tu remportes l'assaut et infliges ${game.rules?.combat?.damage || 2} points d'Endurance.`);
+  } else if (enemyAttack > playerAttack) {
+    combat.pendingLuck = { kind: "defense", enemyName: enemy.name };
+    lines.push(`L'adversaire remporte l'assaut et t'inflige ${game.rules?.combat?.damage || 2} points d'Endurance.`);
+  } else {
+    lines.push("Les attaques sont égales : aucun dégât n'est infligé.");
+  }
+  combat.log = lines.join(" ");
+  if (!combat.pendingLuck) finishCombatRound();
+  saveState();
+  render();
+}
+
+function finishCombatRound() {
+  const combat = state.combat;
+  if (combat.enemyStamina <= 0) combat.result = "win";
+  else if (state.stats.endurance <= 0) combat.result = "lose";
+}
+
+function resolveLuck(useLuck) {
+  const combat = state.combat;
+  const opportunity = combat && combat.pendingLuck;
+  if (!opportunity) return;
+
+  const combatRules = game.rules?.combat || {};
+  const baseDamage = combatRules.damage || 2;
+  let damage = baseDamage;
+  let detail = "Tu n'utilises pas ta Chance.";
+  if (useLuck) {
+    const chanceBeforeTest = state.stats.chance;
+    const luckCost = combatRules.luckCost || 1;
+    const roll = rollD6(combatRules.luckDice || 2);
+    state.stats.chance = Math.max(0, chanceBeforeTest - luckCost);
+    const lucky = roll.total <= chanceBeforeTest;
+    if (opportunity.kind === "attack") {
+      damage = lucky
+        ? combatRules.luckyAttackDamage || baseDamage + 2
+        : combatRules.unluckyAttackDamage || Math.max(1, baseDamage - 1);
+      detail = `Test de Chance : ${roll.rolls.join(" + ")} = ${roll.total}. ${lucky ? `Chanceux : ${damage} dégâts.` : `Malchanceux : ${damage} dégât.`}`;
+    } else {
+      damage = lucky
+        ? combatRules.luckyDefenseDamage || Math.max(1, baseDamage - 1)
+        : combatRules.unluckyDefenseDamage || baseDamage + 1;
+      detail = `Test de Chance : ${roll.rolls.join(" + ")} = ${roll.total}. ${lucky ? `Chanceux : tu perds ${damage} point(s).` : `Malchanceux : tu perds ${damage} points.`}`;
+    }
+  }
+  if (opportunity.kind === "attack") combat.enemyStamina = Math.max(0, combat.enemyStamina - damage);
+  else state.stats.endurance = Math.max(0, state.stats.endurance - damage);
+
+  combat.pendingLuck = null;
+  combat.log = `${combat.log} ${detail}`;
+  finishCombatRound();
+  saveState();
+  render();
+}
+
+function renderCombat(page) {
+  initCombat(page);
+  const combat = state.combat;
+  const enemy = page.encounter;
+  elements.combat.hidden = false;
+  elements.combat.replaceChildren(
+    makeElement("h2", "", `Combat : ${enemy.name}`),
+    makeElement("p", "combat-line", `Ton Endurance : ${state.stats.endurance} · Endurance adverse : ${combat.enemyStamina}`),
+    makeElement("p", "combat-log", combat.log)
+  );
+
+  if (combat.pendingLuck) {
+    const question = combat.pendingLuck.kind === "attack"
+      ? "Tenter ta Chance pour augmenter les dégâts ?"
+      : "Tenter ta Chance pour réduire les dégâts ?";
+    elements.combat.append(makeElement("p", "combat-line", question));
+    const tryLuck = makeElement("button", "button button-primary", "Tenter ma Chance");
+    tryLuck.type = "button";
+    tryLuck.disabled = state.stats.chance < (game.rules?.combat?.luckCost || 1);
+    tryLuck.addEventListener("click", () => resolveLuck(true));
+    const skipLuck = makeElement("button", "button", "Ne pas tenter");
+    skipLuck.type = "button";
+    skipLuck.addEventListener("click", () => resolveLuck(false));
+    elements.combat.append(tryLuck, skipLuck);
+    return;
+  }
+
+  if (combat.result) {
+    const destination = combat.result === "win" ? enemy.win : enemy.lose;
+    const button = makeElement("button", "button button-primary", "Continuer");
+    button.type = "button";
+    button.addEventListener("click", () => navigateTo(destination));
+    elements.combat.append(button);
+    return;
+  }
+
+  const button = makeElement("button", "button button-primary", "Lancer les dés");
+  button.type = "button";
+  button.addEventListener("click", () => performCombatRound(page));
+  elements.combat.append(button);
+}
+
+function renderSpellSelection() {
+  const spells = game.spells || [];
+  elements.spellChoices.replaceChildren();
+  for (const spell of spells) {
+    const label = makeElement("label", "spell-option");
+    const checkbox = document.createElement("input");
+    checkbox.type = "checkbox";
+    checkbox.name = "learnedSpells";
+    checkbox.value = spell.code;
+    checkbox.addEventListener("change", () => {
+      const checked = elements.spellChoices.querySelectorAll("input:checked").length;
+      if (checked > getCharacterRules().startingSpells) checkbox.checked = false;
+      updateSpellSelectionCount();
+    });
+    const info = makeElement("span", "spell-option-info");
+    info.append(
+      makeElement("strong", "", `${spell.code} — ${spell.name}`),
+      makeElement("span", "", `${spell.cost} END${spell.requiredItem ? ` · Objet : ${spell.requiredItem}` : ""}`)
+    );
+    label.append(checkbox, info);
+    elements.spellChoices.append(label);
+  }
+  updateSpellSelectionCount();
+}
+
+function updateSpellSelectionCount() {
+  const count = elements.spellChoices.querySelectorAll("input:checked").length;
+  const legend = elements.spellSelection.querySelector("legend");
+  const maximum = getCharacterRules().startingSpells;
+  legend.textContent = `Choisis ${maximum} formules (${count}/${maximum})`;
+}
+
+function toggleSpellSelection() {
+  const isSorcerer = getCharacterRules().allowSorcerer &&
+    elements.form.elements.classMode.value === "sorcerer";
+  elements.spellSelection.hidden = !isSorcerer;
+}
+
+function createCharacter(event) {
+  event.preventDefault();
+  elements.setupMessage.hidden = true;
+  const classMode = elements.form.elements.classMode.value;
+  const characterRules = getCharacterRules();
+  const learnedSpells = [...elements.spellChoices.querySelectorAll("input:checked")].map(input => input.value);
+  if (classMode === "sorcerer" && !characterRules.allowSorcerer) {
+    elements.setupMessage.textContent = "Le mode Sorcier n'est pas activé pour ce scénario.";
+    elements.setupMessage.hidden = false;
+    return;
+  }
+  if (classMode === "sorcerer" && learnedSpells.length !== characterRules.startingSpells) {
+    elements.setupMessage.textContent = `Un Sorcier doit choisir exactement ${characterRules.startingSpells} formules.`;
+    elements.setupMessage.hidden = false;
+    return;
+  }
+
+  const skillRules = classMode === "warrior" ? characterRules.warriorSkill : characterRules.sorcererSkill;
+  const skill = rollD6(skillRules.dice).total + skillRules.bonus;
+  const endurance = rollD6(characterRules.endurance.dice).total + characterRules.endurance.bonus;
+  const chance = rollD6(characterRules.luck.dice).total + characterRules.luck.bonus;
+  state = {
+    ...newGameState(),
+    setupComplete: true,
+    classMode,
+    playerName: elements.playerName.value.trim() || "Aventurier",
+    learnedSpells,
+    stats: { habilete: skill, endurance, chance },
+    maxStats: { habilete: skill, endurance, chance },
+    provisions: characterRules.startingProvisions
+  };
+  document.querySelector('[data-menu-view="spells"]').hidden = classMode !== "sorcerer";
+  render();
+}
+
+function resetCharacterSetup() {
+  elements.form.reset();
+  elements.playerName.value = game.player.name || "Aventurier";
+  for (const checkbox of elements.spellChoices.querySelectorAll("input[type=checkbox]")) {
+    checkbox.checked = false;
+  }
+  elements.setupMessage.hidden = true;
+  elements.setupMessage.textContent = "";
+  toggleSpellSelection();
+  updateSpellSelectionCount();
+}
+
+function castSpell(spell) {
+  if (state.classMode !== "sorcerer" || !state.learnedSpells.includes(spell.code)) {
+    showError("Cette formule n'est pas connue par ton personnage.");
+    return;
+  }
+  if (state.stats.endurance < spell.cost) {
+    showError("Tu n'as pas assez d'Endurance pour lancer cette formule.");
+    return;
+  }
+  if (spell.requiredItem && !state.inventory.includes(spell.requiredItem)) {
+    showError(`Il te faut l'objet requis : ${spell.requiredItem}.`);
+    return;
+  }
+  if (spell.effect?.type === "damage" && !state.combat) {
+    showError("Cette formule ne peut être lancée que pendant un combat.");
+    return;
+  }
+  if (spell.effect?.type === "skill" && !state.combat) {
+    showError("Cette formule ne peut être lancée que pendant un combat.");
+    return;
+  }
+  if (spell.effect && !["heal", "damage", "luck", "skill"].includes(spell.effect.type)) {
+    showError(`Effet magique inconnu : ${spell.effect.type}`);
+    return;
+  }
+  if (state.combat && (state.combat.result || state.combat.pendingLuck)) {
+    showError("Termine l'assaut en cours avant de lancer une formule.");
+    return;
+  }
+
+  state.stats.endurance -= spell.cost;
+  if (spell.consumeItem && spell.requiredItem) {
+    state.inventory = state.inventory.filter(item => item !== spell.requiredItem);
+  }
+  if (spell.effect?.type === "heal") {
+    state.stats.endurance = Math.min(state.maxStats.endurance, state.stats.endurance + spell.effect.value);
+  } else if (spell.effect?.type === "damage") {
+    state.combat.enemyStamina = Math.max(0, state.combat.enemyStamina - spell.effect.value);
+    finishCombatRound();
+    state.combat.log = `${spell.code} est lancé : ${spell.effect.value} dégâts magiques.`;
+  } else if (spell.effect?.type === "luck") {
+    state.stats.chance = Math.min(state.maxStats.chance, state.stats.chance + spell.effect.value);
+  } else if (spell.effect?.type === "skill") {
+    state.combat.playerBonus = Number(state.combat.playerBonus || 0) + spell.effect.value;
+  }
+
+  if (spell.result) {
+    state.lastMessage = spell.result;
+  } else {
+    state.lastMessage = `${spell.name} lancé.`;
+  }
+  saveState();
+  render();
+}
+
+function renderMagic() {
+  elements.magic.replaceChildren();
+  const isSorcerer = state.classMode === "sorcerer";
+  elements.magic.hidden = !isSorcerer;
+  if (!isSorcerer) return;
+
+  elements.magic.append(
+    makeElement("h2", "", "Formules magiques"),
+    makeElement("p", "magic-cost", `Endurance disponible : ${state.stats.endurance}`)
+  );
+  const learnedSpells = (game.spells || []).filter(spell => state.learnedSpells.includes(spell.code));
+  if (learnedSpells.length === 0) {
+    elements.magic.append(makeElement("p", "", "Aucune formule connue."));
+    return;
+  }
+  const list = makeElement("ul", "spell-list");
+  for (const spell of learnedSpells) {
+    const item = makeElement("li", "spell-card");
+    const details = makeElement("div", "spell-details");
+    details.append(
+      makeElement("strong", "", `${spell.code} — ${spell.name}`),
+      makeElement("span", "", `${spell.cost} END${spell.requiredItem ? ` · ${spell.requiredItem}` : ""}`),
+      makeElement("span", "spell-description", spell.description || "")
+    );
+    const button = makeElement("button", "button", "Lancer");
+    button.type = "button";
+    button.disabled = state.stats.endurance < spell.cost ||
+      Boolean(spell.requiredItem && !state.inventory.includes(spell.requiredItem)) ||
+      Boolean(["damage", "skill"].includes(spell.effect?.type) && !state.combat) ||
+      Boolean(state.combat && (state.combat.result || state.combat.pendingLuck));
+    button.addEventListener("click", () => castSpell(spell));
+    item.append(details, button);
+    list.append(item);
+  }
+  elements.magic.append(list);
+}
+
+function renderMeal(page) {
+  if (!page.allowMeal) return;
+  const button = makeElement("button", "button meal-button", `Prendre un repas (${state.provisions} restant${state.provisions === 1 ? "" : "s"})`);
+  button.type = "button";
+  button.disabled = state.provisions <= 0;
+  button.addEventListener("click", () => {
+    if (state.provisions <= 0) return;
+    state.provisions -= 1;
+    state.stats.endurance = Math.min(
+      state.maxStats.endurance,
+      state.stats.endurance + Number(page.mealRestore || 0)
+    );
+    state.lastMessage = `Tu prends un repas et récupères ${Number(page.mealRestore || 0)} points d'Endurance.`;
+    render();
+  });
+  elements.page.append(button);
+}
+
+function render() {
+  clearError();
+  elements.loading.hidden = true;
+  elements.appError.hidden = true;
+  elements.setup.hidden = state.setupComplete;
+  elements.reader.hidden = !state.setupComplete;
+  elements.openMenu.hidden = !state.setupComplete;
+  if (!state.setupComplete) return;
+  const page = game.pages[state.pageId];
+  if (!page) {
+    showError(`La page ${state.pageId} n'existe pas.`);
+    return;
+  }
+
+  elements.title.textContent = game.title;
+  elements.page.replaceChildren(makeElement("h1", "", page.title || `Page ${state.pageId}`));
+  if (page.category) {
+    const categories = {
+      exploration: "Exploration",
+      rencontre: "Rencontre",
+      decision: "Décision",
+      combat: "Combat",
+      fin: "Fin"
+    };
+    elements.page.append(makeElement("p", "page-category", categories[page.category] || page.category));
+  }
+  if (state.lastMessage) {
+    elements.page.append(makeElement("p", "spell-result", state.lastMessage));
+    state.lastMessage = null;
+  }
+  if (page.illustration) {
+    const image = document.createElement("img");
+    image.className = "illustration";
+    image.src = page.illustration;
+    image.alt = page.illustrationAlt || "";
+    image.addEventListener("error", () => {
+      showError(`Illustration introuvable : ${page.illustration}`);
+      image.remove();
+    }, { once: true });
+    elements.page.append(image);
+  }
+  if (page.text) elements.page.append(makeElement("p", "page-text", page.text));
+  renderMeal(page);
+
+  elements.combat.hidden = true;
+  elements.combat.replaceChildren();
+  if (page.type === "combat") renderCombat(page);
+  if (page.ending) {
+    elements.page.append(makeElement("p", "ending-label", "Fin de l’histoire"));
+    const replay = makeElement("button", "button button-primary replay-button", "Rejouer cette histoire");
+    replay.type = "button";
+    replay.addEventListener("click", startNewAdventure);
+    elements.page.append(replay);
+  } else if (page.type !== "combat") {
+    renderChoices(page);
+  }
+
+  elements.back.disabled = state.history.length === 0;
+  renderMagic();
+  if (elements.menu.open) renderMenu(activeMenuView);
+  saveState();
+}
+
+function startNewAdventure() {
+  if (elements.menu.open) elements.menu.close();
+  state = newGameState();
+  resetCharacterSetup();
+  try {
+    localStorage.removeItem(storageKey);
+  } catch (error) {
+    elements.setupMessage.textContent = `La sauvegarde précédente n'a pas pu être effacée : ${error.message}`;
+    elements.setupMessage.hidden = false;
+  }
+  document.querySelector('[data-menu-view="spells"]').hidden = true;
+  render();
+  window.scrollTo({ top: 0 });
+  elements.playerName.focus();
+}
+
+async function start() {
+  elements.retry.addEventListener("click", () => window.location.reload());
+  if (requestedScenario) {
+    elements.brand.href = "/histoires/";
+    elements.brand.textContent = "Histoires";
+    elements.brand.setAttribute("aria-label", "Retour au catalogue des histoires");
+  }
+  try {
+    let dataUrl = DATA_URL;
+    if (requestedScenario) {
+      const scenarioUrl = new URL(requestedScenario, window.location.origin);
+      if (scenarioUrl.origin !== window.location.origin) {
+        throw new Error("Le scénario doit être servi depuis le même site que le moteur.");
+      }
+      dataUrl = scenarioUrl.href;
+    }
+
+    const response = await fetch(dataUrl);
+    if (!response.ok) throw new Error(`Chargement du scénario impossible (${response.status}).`);
+    if (!(response.headers.get("content-type") || "").includes("application/json")) {
+      throw new Error("Le scénario demandé est introuvable ou ne contient pas de JSON valide.");
+    }
+    game = await response.json();
+    validateGame(game);
+    storageKey = `livre-jeu:v2:${game.id || game.title}`;
+    state = loadState();
+    const sorcererAllowed = getCharacterRules().allowSorcerer;
+    elements.classOptions.hidden = !sorcererAllowed;
+    elements.setupIntro.textContent = sorcererAllowed
+      ? "Choisis ton profil. Les caractéristiques seront déterminées par les dés."
+      : "Les caractéristiques de ton personnage seront déterminées par les dés.";
+    elements.playerName.value = game.player.name || "Aventurier";
+    renderSpellSelection();
+    elements.form.addEventListener("change", event => {
+      if (event.target.name === "classMode") toggleSpellSelection();
+    });
+    elements.form.addEventListener("submit", createCharacter);
+    toggleSpellSelection();
+    const sorcererOption = elements.form.querySelector('input[value="sorcerer"]').closest("label");
+    sorcererOption.hidden = !getCharacterRules().allowSorcerer;
+    const spellTab = document.querySelector('[data-menu-view="spells"]');
+    spellTab.hidden = state.classMode !== "sorcerer";
+    elements.openMenu.addEventListener("click", () => {
+      renderMenu(activeMenuView);
+      elements.menu.showModal();
+    });
+    elements.closeMenu.addEventListener("click", () => elements.menu.close());
+    elements.menu.addEventListener("click", event => {
+      if (event.target === elements.menu) elements.menu.close();
+    });
+    elements.menu.addEventListener("keydown", event => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        elements.menu.close();
+      }
+    });
+    for (const tab of elements.menuTabs) {
+      tab.addEventListener("click", () => renderMenu(tab.dataset.menuView));
+    }
+    elements.back.addEventListener("click", () => {
+      if (state.history.length === 0) return;
+      state.pageId = state.history.pop();
+      state.combat = null;
+      render();
+    });
+    const confirmRestart = () => {
+      if (!window.confirm("Effacer la progression et recommencer ?")) return;
+      startNewAdventure();
+    };
+    elements.menuRestart.addEventListener("click", confirmRestart);
+    render();
+  } catch (error) {
+    elements.loading.hidden = true;
+    elements.setup.hidden = true;
+    elements.reader.hidden = true;
+    elements.openMenu.hidden = true;
+    elements.appErrorMessage.textContent = error.message;
+    elements.appError.hidden = false;
+  }
+}
+
+start();

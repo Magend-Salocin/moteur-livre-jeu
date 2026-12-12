@@ -1,0 +1,191 @@
+{
+  "id": "sentier-des-brumes-demo",
+  "title": "Le sentier des brumes — démonstration originale",
+  "start": "lisiere",
+  "player": {
+    "name": "Voyageur",
+    "inventory": []
+  },
+  "statLabels": {
+    "habilete": "Habileté",
+    "endurance": "Endurance",
+    "chance": "Chance"
+  },
+  "rules": {
+    "character": {
+      "warriorSkill": {
+        "dice": 1,
+        "bonus": 6
+      },
+      "sorcererSkill": {
+        "dice": 1,
+        "bonus": 4
+      },
+      "endurance": {
+        "dice": 2,
+        "bonus": 12
+      },
+      "luck": {
+        "dice": 1,
+        "bonus": 6
+      },
+      "startingProvisions": 2,
+      "startingSpells": 6
+    },
+    "combat": {
+      "attackDice": 2,
+      "damage": 2,
+      "luckCost": 1,
+      "luckyDamage": 4,
+      "unluckyDamage": 1
+    }
+  },
+  "spells": [
+    {
+      "code": "VIG",
+      "name": "Soin",
+      "cost": 2,
+      "description": "Récupère un peu d'Endurance.",
+      "effect": {
+        "type": "heal",
+        "value": 3
+      }
+    },
+    {
+      "code": "FUL",
+      "name": "Trait magique",
+      "cost": 2,
+      "description": "Inflige des dégâts à l'adversaire pendant un combat.",
+      "effect": {
+        "type": "damage",
+        "value": 3
+      }
+    },
+    {
+      "code": "ELN",
+      "name": "Élan",
+      "cost": 1,
+      "description": "Renforce ta prochaine attaque.",
+      "effect": {
+        "type": "skill",
+        "value": 3
+      }
+    },
+    {
+      "code": "LUC",
+      "name": "Présage",
+      "cost": 2,
+      "description": "Restaure des points de Chance.",
+      "effect": {
+        "type": "luck",
+        "value": 2
+      }
+    },
+    {
+      "code": "ARC",
+      "name": "Étincelle",
+      "cost": 1,
+      "description": "Inflige un faible dégât magique en combat.",
+      "effect": {
+        "type": "damage",
+        "value": 2
+      }
+    },
+    {
+      "code": "SOU",
+      "name": "Concentration",
+      "cost": 1,
+      "description": "Ajoute un bonus à ta prochaine attaque.",
+      "effect": {
+        "type": "skill",
+        "value": 2
+      }
+    }
+  ],
+  "pages": {
+    "lisiere": {
+      "title": "À la lisière",
+      "category": "exploration",
+      "text": "Un sentier couvert de feuilles descend vers un vieux pont. Un chemin secondaire grimpe vers une tour abandonnée. La brume cache ce qui se trouve plus loin.",
+      "choices": [
+        {
+          "label": "Suivre le sentier jusqu'au pont.",
+          "target": "pont"
+        },
+        {
+          "label": "Examiner les pierres gravées avant de choisir.",
+          "target": "tour",
+          "requires": {
+            "stat": "chance",
+            "operator": "gte",
+            "value": 7
+          }
+        }
+      ]
+    },
+    "pont": {
+      "title": "Le vieux pont",
+      "category": "exploration",
+      "text": "Au milieu du pont, une créature de brume se dresse et bloque le passage. Il n'y a pas de place pour la contourner.",
+      "choices": [
+        {
+          "label": "Affronter la créature.",
+          "target": "combat-gardien"
+        },
+        {
+          "label": "Reculer et chercher un autre chemin.",
+          "target": "lisiere"
+        }
+      ]
+    },
+    "tour": {
+      "title": "La tour abandonnée",
+      "category": "exploration",
+      "text": "Une vieille lanterne encore utilisable repose sur un socle. Un recoin abrité permet de reprendre son souffle avant de repartir vers le pont.",
+      "allowMeal": true,
+      "mealRestore": 4,
+      "choices": [
+        {
+          "label": "Prendre la lanterne et rejoindre le pont.",
+          "target": "pont",
+          "effects": [
+            {
+              "type": "item",
+              "operation": "add",
+              "value": "Lanterne"
+            }
+          ]
+        },
+        {
+          "label": "Revenir à la lisière.",
+          "target": "lisiere"
+        }
+      ]
+    },
+    "combat-gardien": {
+      "title": "Le gardien de brume",
+      "category": "combat",
+      "text": "Le gardien s'avance. À chaque assaut, compare les jets d'attaque. Le combat prend fin lorsque l'Endurance de l'un des combattants atteint zéro.",
+      "type": "combat",
+      "encounter": {
+        "name": "Gardien de brume",
+        "habilete": 6,
+        "endurance": 8,
+        "win": "clairiere",
+        "lose": "fin"
+      }
+    },
+    "clairiere": {
+      "title": "La clairière",
+      "category": "fin",
+      "text": "Le gardien s'efface. Le sentier est libre et la brume se dissipe. Fin de cette courte démonstration.",
+      "ending": true
+    },
+    "fin": {
+      "title": "Fin de l'aventure",
+      "category": "fin",
+      "text": "Tu ne peux plus poursuivre cette aventure. Tu peux recommencer pour tenter un autre chemin.",
+      "ending": true
+    }
+  }
+}

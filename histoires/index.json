@@ -1,0 +1,10 @@
+{
+  "histories": [
+    {
+      "id": "histoire01",
+      "path": "histoire01/story.json",
+      "title": "La Cartographe des marées",
+      "status": "Brouillon à remanier"
+    }
+  ]
+}
