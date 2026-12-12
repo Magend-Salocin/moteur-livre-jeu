@@ -5,6 +5,12 @@
       "path": "histoire01/story.json",
       "title": "La Cartographe des marées",
       "status": "Brouillon à remanier"
+    },
+    {
+      "id": "les-veilleurs-du-puits-de-verre",
+      "path": "histoire02/story.json",
+      "title": "La Cloche qui buvait les voix",
+      "status": "Aventure originale — environ 10 min"
     }
   ]
 }

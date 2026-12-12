@@ -9,10 +9,10 @@ Le scénario se trouve dans `content/demo.json`. Les identifiants de pages sont 
 - `player.inventory` : objets possédés au départ.
 - `statLabels` : libellés lisibles des caractéristiques.
 - `rules.dice.sides` : nombre de faces (6 par défaut).
-- `rules.character` : jets et bonus de création, repas de départ, nombre de formules à apprendre.
+- `rules.character` : jets et bonus de création, repas de départ et points de compétence du Sorcier.
 - `rules.combat` : nombre de dés d'attaque, dégâts normaux, dégâts modifiés par la Chance et coût du test.
 
-La création utilise par défaut 1d6+6 en Habileté pour le Guerrier, 1d6+4 pour le Sorcier, 2d6+12 en Endurance et 1d6+6 en Chance. Chaque profil commence avec deux repas et le Sorcier apprend six formules.
+La création utilise par défaut 1d6+6 en Habileté pour le Guerrier, 1d6+4 pour le Sorcier, 2d6+12 en Endurance et 1d6+6 en Chance. Chaque profil commence avec deux repas. Le Sorcier reçoit six points de compétence par défaut ; apprendre une formule en coûte un. Il peut garder des points pour plus tard et apprendre depuis le menu Grimoire, hors combat. `startingSkillPoints` permet de modifier le nombre de points initial ; `startingSpells` reste accepté comme ancien nom de ce réglage.
 
 ## Pages et choix
 
@@ -20,9 +20,21 @@ Une page ordinaire peut définir `title`, `category`, `text`, `illustration`, `i
 Chaque choix contient un `label`, une destination `target`, et éventuellement :
 
 - `requires` : condition portant sur une caractéristique (`stat`, `operator`, `value`) ou un objet (`operator: "hasItem"` / `"notHasItem"`, `item`).
-- `effects` : liste d'effets `stat` (`operation: "add"` ou `"set"`) ou `item` (`operation: "add"` ou `"remove"`).
+- `effects` : liste d'effets `stat` (`operation: "add"` ou `"set"`), `item` (`operation: "add"` ou `"remove"`) ou `skillPoints` (`value` positif).
 
 Opérateurs de condition : `eq`, `ne`, `gt`, `gte`, `lt`, `lte`, `hasItem`, `notHasItem`.
+
+Une récompense de scénario peut accorder des points de compétence au Sorcier :
+
+```json
+{
+  "type": "skillPoints",
+  "value": 1,
+  "forClass": "sorcerer"
+}
+```
+
+`forClass` est facultatif ; lorsqu'il vaut `"sorcerer"`, la récompense ne s'applique qu'à ce profil.
 
 Un choix qui demande un test de Chance utilise `testLuck: { "luckyTarget": "pageChanceuse", "unluckyTarget": "pageMalchanceuse" }`. Il lance 2d6, compare au score de Chance puis le réduit de 1.
 
@@ -49,7 +61,7 @@ Chaque adversaire définit son Habileté et son Endurance. Les deux côtés lanc
 
 ## Grimoire
 
-Le scénario doit fournir `spells`, avec au moins six formules pour permettre la création d'un Sorcier. Format :
+Le scénario doit fournir `spells`, avec au moins une formule si le profil Sorcier est activé. Chaque formule coûte un point de compétence à apprendre. La propriété `cost` reste le coût d'Endurance payé à chaque lancement. Format :
 
 ```json
 {
@@ -63,6 +75,6 @@ Le scénario doit fournir `spells`, avec au moins six formules pour permettre la
 }
 ```
 
-`requiredItem`, `consumeItem` et `effect` sont optionnels. Effets gérés : `heal`, `damage` (combat uniquement), `skill` (bonus à la prochaine attaque) et `luck`. Les coûts sont payés en Endurance. La liste de six formules de `content/demo.json` est une démonstration originale du format ; remplace-la par ton catalogue autorisé.
+`requiredItem`, `consumeItem` et `effect` sont optionnels. Effets gérés : `heal`, `damage` (combat uniquement), `skill` (bonus à la prochaine attaque) et `luck`. Le coût indiqué sur la formule est payé en Endurance au lancement. Le Sorcier peut apprendre les formules disponibles en dépensant ses points dans le menu Grimoire, en dehors des combats.
 
 Les textes et images ne sont pas interprétés comme du HTML. Les choix affichés, les renvois et les effets proviennent du JSON.

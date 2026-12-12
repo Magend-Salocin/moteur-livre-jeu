@@ -1,0 +1,367 @@
+{
+  "id": "les-veilleurs-du-puits-de-verre",
+  "title": "La Cloche qui buvait les voix",
+  "start": "village",
+  "player": {
+    "name": "Voyageur",
+    "inventory": []
+  },
+  "statLabels": {
+    "habilete": "Habileté",
+    "endurance": "Endurance",
+    "chance": "Chance"
+  },
+  "rules": {
+    "character": {
+      "warriorSkill": {
+        "dice": 1,
+        "bonus": 6
+      },
+      "sorcererSkill": {
+        "dice": 1,
+        "bonus": 4
+      },
+      "endurance": {
+        "dice": 2,
+        "bonus": 12
+      },
+      "luck": {
+        "dice": 1,
+        "bonus": 6
+      },
+      "startingProvisions": 2,
+      "startingSkillPoints": 6
+    },
+    "combat": {
+      "attackDice": 2,
+      "damage": 2,
+      "luckCost": 1,
+      "luckyDamage": 4,
+      "unluckyDamage": 1
+    }
+  },
+  "spells": [
+    {
+      "code": "VIG",
+      "name": "Souffle réparateur",
+      "cost": 2,
+      "description": "Récupère un peu d'Endurance.",
+      "effect": {
+        "type": "heal",
+        "value": 3
+      }
+    },
+    {
+      "code": "FUL",
+      "name": "Trait d'ambre",
+      "cost": 2,
+      "description": "Inflige des dégâts à l'adversaire pendant un combat.",
+      "effect": {
+        "type": "damage",
+        "value": 3
+      }
+    },
+    {
+      "code": "ELN",
+      "name": "Pas du vent",
+      "cost": 1,
+      "description": "Renforce ta prochaine attaque.",
+      "effect": {
+        "type": "skill",
+        "value": 3
+      }
+    },
+    {
+      "code": "LUC",
+      "name": "Étoile-guide",
+      "cost": 2,
+      "description": "Restaure des points de Chance.",
+      "effect": {
+        "type": "luck",
+        "value": 2
+      }
+    },
+    {
+      "code": "ARC",
+      "name": "Étincelle claire",
+      "cost": 1,
+      "description": "Inflige un faible dégât magique en combat.",
+      "effect": {
+        "type": "damage",
+        "value": 2
+      }
+    },
+    {
+      "code": "SOU",
+      "name": "Accord intérieur",
+      "cost": 1,
+      "description": "Ajoute un bonus à ta prochaine attaque.",
+      "effect": {
+        "type": "skill",
+        "value": 2
+      }
+    },
+    {
+      "code": "EKO",
+      "name": "Écho apaisant",
+      "cost": 2,
+      "description": "Restaure des points de Chance.",
+      "effect": {
+        "type": "luck",
+        "value": 2
+      }
+    },
+    {
+      "code": "CRY",
+      "name": "Cocon de verre",
+      "cost": 2,
+      "description": "Récupère un peu d'Endurance.",
+      "effect": {
+        "type": "heal",
+        "value": 2
+      }
+    }
+  ],
+  "pages": {
+    "village": {
+      "title": "Le village sans refrain",
+      "category": "rencontre",
+      "text": "À Aigremorne, personne ne chante plus. Depuis trois nuits, une cloche sonne sous l'ancien puits et chaque matin les habitants oublient un morceau de leur chanson préférée. La petite artisane Nima t'explique que la cloche fut scellée avant sa naissance, après qu'une crue eut emporté les maisons du bas. À minuit, elle sonnera encore. Si elle absorbe le dernier refrain du village, les habitants pourraient oublier jusqu'à leurs propres voix. Nima te demande d'aller voir sous terre, mais elle ne sait pas si la cloche doit être réparée ou réduite au silence.\n\nSur la place, les gens parlent à voix basse pour ne pas réveiller l'écho. Un boulanger reconnaît le visage de sa fille sans retrouver son prénom ; une vieille femme bat la mesure d'une chanson dont elle a perdu les paroles. Personne ne t'oblige à partir, mais tous se tournent vers le puits quand le vent s'arrête. Tu as jusqu'au prochain coup de minuit. Avant de descendre, tu peux recueillir un outil ou un conseil, ou choisir de ne pas perdre de temps.",
+      "choices": [
+        {
+          "label": "Demander conseil à Nima dans son atelier.",
+          "target": "atelier"
+        },
+        {
+          "label": "Interroger Orven, le veilleur du puits.",
+          "target": "veilleur"
+        },
+        {
+          "label": "Descendre immédiatement par la margelle.",
+          "target": "descente"
+        }
+      ]
+    },
+    "atelier": {
+      "title": "L'atelier des cloches",
+      "category": "exploration",
+      "text": "Nima étale sur son établi des dessins de cloches trop anciennes pour être lues facilement. Elle pense que celle du puits n'est pas faite pour appeler les gens, mais pour retenir une vibration. Elle te confie un fil de cuivre souple : il pourra conduire une note sans se rompre. Dans une boîte, il reste aussi du pain et des pommes séchées. Nima baisse la voix : son grand-père disait que le puits n'avale pas les sons, il les garde jusqu'à ce qu'on lui réponde.\n\nL'atelier sent la limaille, la cire et le bois chauffé. Nima vérifie le fil en le pinçant contre un diapason : le métal chante doucement, puis s'immobilise. Elle ignore si l'objet suffira, mais il pourrait relier deux parties d'un mécanisme ou transmettre une vibration sans que tu aies à toucher la cloche. Elle te prévient que le puits change les sons : un appel peut revenir sous forme de cri, et un murmure peut devenir un grondement. Elle ne te promet pas que tu ressortiras avant la nuit.",
+      "allowMeal": true,
+      "mealRestore": 4,
+      "choices": [
+        {
+          "label": "Prendre le fil de cuivre et rejoindre le puits.",
+          "target": "descente",
+          "effects": [
+            {
+              "type": "item",
+              "operation": "add",
+              "value": "Fil de cuivre"
+            }
+          ]
+        },
+        {
+          "label": "Remercier Nima et descendre les mains libres.",
+          "target": "descente"
+        }
+      ]
+    },
+    "veilleur": {
+      "title": "La cabane du veilleur",
+      "category": "rencontre",
+      "text": "Orven garde le puits depuis qu'il est enfant. Il ne croit pas aux fantômes, mais il a vu la lumière changer sous la margelle au rythme des sons. Il te prête un miroir de mica, mince comme une feuille, qui renvoie même une lueur faible. « Ne frappe pas la cloche, dit-il. Écoute d'abord ce qu'elle répète. » Il refuse de venir avec toi : quelqu'un doit rester auprès des habitants si le silence s'étend. Avant de partir, il te montre une vieille échelle de service dissimulée derrière sa cabane.\n\nLe veilleur raconte qu'autrefois, les enfants déposaient des lanternes au bord du puits pour guider les pêcheurs dans le brouillard. Une nuit, toutes les flammes se sont inclinées vers le bas, comme attirées par une brise souterraine. Depuis, Orven surveille la margelle et note chaque changement de lumière. Le miroir ne révèle pas les secrets, précise-t-il ; il peut seulement renvoyer un éclat vers un endroit difficile à atteindre. Il te recommande de ne pas confondre ce qui brille avec ce qui est vivant.",
+      "choices": [
+        {
+          "label": "Prendre le miroir de mica et rejoindre l'échelle.",
+          "target": "descente",
+          "effects": [
+            {
+              "type": "item",
+              "operation": "add",
+              "value": "Miroir de mica"
+            }
+          ]
+        },
+        {
+          "label": "Laisser le miroir et aller au puits.",
+          "target": "descente"
+        }
+      ]
+    },
+    "descente": {
+      "title": "Sous la margelle",
+      "category": "exploration",
+      "text": "Les barreaux de l'échelle sont froids et couverts d'une poussière bleue. À mesure que tu descends, les sons du village s'éloignent, mais tu entends distinctement des voix qui ne prononcent aucun mot : elles reprennent les intonations des gens d'en haut. Au fond, deux passages s'ouvrent. Un conduit humide suit le cours d'une eau souterraine. Une faille entre les racines mène vers une lueur ronde. Quelque part dessous, la cloche répond à tes pas en faisant vibrer la pierre.\n\nTu poses un pied sur le sol et la poussière bleue se soulève sans retomber. Elle dessine un instant des silhouettes, puis se disperse. L'air est respirable, mais chaque inspiration laisse sur la langue un goût de métal. Au-dessus de toi, quelqu'un ferme la trappe : le bruit semble venir de très loin. Tu peux encore distinguer les deux routes. Le conduit paraît étroit mais régulier ; la faille est plus directe, cependant les racines s'y contractent à chaque vibration. La cloche sonne une fois, et les deux passages répondent différemment.",
+      "choices": [
+        {
+          "label": "Suivre le conduit humide.",
+          "target": "conduit"
+        },
+        {
+          "label": "Se glisser entre les racines.",
+          "target": "racines"
+        }
+      ]
+    },
+    "conduit": {
+      "title": "Le conduit des échos",
+      "category": "exploration",
+      "text": "Le conduit est si étroit que tu dois avancer de côté. Des gouttes tombent derrière toi avec un léger retard, comme si la galerie répétait chaque bruit. À une bifurcation, une série de petites marques semble indiquer le chemin le plus sec, mais certaines s'interrompent au bord d'une fissure. Tu peux te fier à ton instinct ou avancer lentement, au risque d'arriver après le prochain coup de cloche. Un courant d'air froid apporte une odeur de pierre mouillée et de feuilles écrasées.\n\nTu effleures les parois : elles sont lisses d'un côté, rugueuses de l'autre. Les marques pourraient être des traces de griffes ou les repères laissés par des ouvriers. Une petite flaque reflète un plafond qui ne se trouve pas au-dessus de toi. En y regardant de près, tu vois l'eau frémir avant chaque son. Le passage inférieur est plus long, mais ses pierres semblent solides. Le choix n'est pas seulement une question de vitesse : chaque erreur risque de te faire perdre l'équilibre dans une galerie où les bruits brouillent la distance.",
+      "choices": [
+        {
+          "label": "Choisir vite la galerie qui semble la plus sûre.",
+          "testLuck": {
+            "luckyTarget": "galerie-haute",
+            "unluckyTarget": "galerie-basse"
+          }
+        },
+        {
+          "label": "Avancer prudemment par le passage inférieur.",
+          "target": "galerie-basse"
+        }
+      ]
+    },
+    "racines": {
+      "title": "La faille vivante",
+      "category": "combat",
+      "text": "Les racines se resserrent derrière toi. Une silhouette faite d'écorce pâle et de poussière sonore se déplie au milieu du passage. Elle n'a pas de visage, seulement un creux qui pulse au rythme de la cloche. À chaque pulsation, les racines se tendent comme des cordes. La créature ne semble pas comprendre les paroles, mais elle réagit à la peur et aux mouvements brusques. Tu peux la combattre avec ton arme ou employer une formule de ton grimoire.\n\nLe premier coup de la cloche la fait grandir ; le second la fend en plusieurs silhouettes qui se rejoignent aussitôt. Tu remarques qu'elle protège le passage plutôt qu'elle ne cherche une proie. Quand tu recules, elle recule aussi, mais les racines bloquent le chemin derrière toi. Une formule bien choisie peut aider pendant le combat, à condition d'en avoir appris une et de pouvoir en payer le coût en Endurance. Si tu gagnes, tu découvriras ce que la créature gardait. Si elle te met à terre, elle te repoussera vers les galeries basses.",
+      "type": "combat",
+      "encounter": {
+        "name": "Le Muet d'écorce",
+        "habilete": 6,
+        "endurance": 8,
+        "win": "galerie-haute",
+        "lose": "galerie-basse"
+      }
+    },
+    "galerie-haute": {
+      "title": "La galerie ronde",
+      "category": "exploration",
+      "text": "La galerie débouche sur une salle où l'eau ne touche jamais le sol. Des gouttes restent suspendues dans l'air, chacune vibrant d'une note différente. Au centre, un cercle de pierres forme une petite scène vide. Une fresque montre des silhouettes se passant une lumière de main en main, sans qu'aucune ne la garde. Le passage continue derrière une arche basse. Tu as l'impression que le lieu attend que quelqu'un écoute plutôt que de commander.\n\nLa lumière ronde vient d'une fissure dans la voûte, trop haute pour être atteinte à la main. À chaque tintement, une goutte rejoint le cercle de pierres et disparaît. Les silhouettes de la fresque n'ont pas de couronne ni de chef ; elles se tiennent à égale distance les unes des autres. Certaines parties du dessin sont effacées, mais une suite de traits semble indiquer une alcôve latérale. L'air y est plus calme. Si tu veux comprendre ce que la cloche attend, examine les signes avant d'entrer dans sa chambre.",
+      "choices": [
+        {
+          "label": "Examiner la fresque et ses marques.",
+          "target": "alcove"
+        }
+      ]
+    },
+    "galerie-basse": {
+      "title": "La poche de pierre",
+      "category": "exploration",
+      "text": "Tu glisses jusqu'à une poche basse où l'eau s'est retirée. Des fragments translucides brillent dans la boue. L'un d'eux pulse doucement, comme s'il contenait une petite respiration. Les voix entendues plus haut se taisent un instant ; tu reconnais alors le rythme d'une berceuse que Nima fredonnait sans s'en rendre compte. Le sol tremble. Tu peux emporter le fragment, mais il est froid et son éclat semble attirer les vibrations du puits.\n\nSi tu as été repoussé par le Muet d'écorce, tu reprends ton souffle contre la paroi avant que les racines ne reviennent. La créature ne te suit pas. Si tu es arrivé par le conduit, tu constates que cette cavité est la source de l'eau qui alimentait autrefois le village. Dans les deux cas, les fragments sont les restes d'un ancien anneau de verre. Le plus gros semble encore intact, mais le prendre pourrait modifier la résonance du puits. Une arche étroite mène vers la salle ronde, où la cloche paraît maintenant beaucoup plus proche.",
+      "choices": [
+        {
+          "label": "Prendre le noyau de verre et gagner l'arche.",
+          "target": "alcove",
+          "effects": [
+            {
+              "type": "item",
+              "operation": "add",
+              "value": "Noyau de verre"
+            }
+          ]
+        },
+        {
+          "label": "Laisser les fragments et gagner l'arche.",
+          "target": "alcove"
+        }
+      ]
+    },
+    "alcove": {
+      "title": "L'inscription oubliée",
+      "category": "exploration",
+      "text": "Sur le mur, des signes racontent une règle simple : la cloche fut créée pour contenir la crue, mais elle ne peut le faire qu'en recevant une réponse vivante. Les anciens ne lui donnaient pas un ordre ; ils chantaient ensemble, chacun à son tour. Quand le village a cessé de transmettre cette mélodie, la cloche a continué d'appeler sans jamais être entendue. La dernière ligne est effacée. Une empreinte ronde au centre de la pierre pourrait accueillir un objet ou réfléchir une lumière.\n\nLes marques ne décrivent pas une formule précise. Elles montrent plutôt plusieurs personnes répondant à une même note, chacune avec une voix différente. Tu comprends que la cloche n'attend pas qu'on la commande, mais qu'on rétablisse un lien entre elle et ceux qui vivent au-dessus. Le fil de cuivre pourrait conduire une vibration ; le miroir, renvoyer une lueur jusqu'à la fissure ; le fragment de verre, compléter l'anneau brisé. Même sans outil, tu peux tenter de répondre par ta propre voix, mais tu ne sais pas quelle force reviendra vers toi. Si tu pratiques la magie, le motif gravé t'apprend aussi à maîtriser une formule supplémentaire.",
+      "choices": [
+        {
+          "label": "Rejoindre la chambre et écouter la cloche.",
+          "target": "rotonde",
+          "effects": [
+            {
+              "type": "skillPoints",
+              "value": 1,
+              "forClass": "sorcerer"
+            }
+          ]
+        }
+      ]
+    },
+    "rotonde": {
+      "title": "La chambre des voix",
+      "category": "décision",
+      "text": "La cloche pend au-dessus d'un bassin sec. Elle est petite, noire et sans battant. Pourtant, elle fait résonner les voix du village, mêlées à celles de personnes disparues depuis des générations. Tu comprends qu'elle n'a pas volé les chansons : elle les garde, incapables de retrouver le chemin de la surface. La pierre tremble sous tes pieds. Il faut choisir comment lui répondre avant que minuit ne passe.\n\nUn filet d'eau apparaît au fond du bassin, puis se retire. À chaque pulsation, une voix se détache du chœur : une berceuse, un rire, le début d'un prénom. Les voix ne sont pas prisonnières par malveillance ; elles se sont accumulées faute de réponse. Pourtant, une mauvaise vibration pourrait fissurer les parois et libérer l'eau retenue sous le village. Tu repenses aux conseils de Nima et d'Orven. Les outils que tu as trouvés offrent des manières différentes de répondre, mais aucun ne garantit le résultat. Tu peux aussi tenter une note à toi, ou choisir d'arrêter la cloche définitivement.",
+      "choices": [
+        {
+          "label": "Tendre le fil de cuivre et accorder la cloche.",
+          "target": "fin-accord",
+          "requires": {
+            "operator": "hasItem",
+            "item": "Fil de cuivre"
+          }
+        },
+        {
+          "label": "Orienter la lumière avec le miroir de mica.",
+          "target": "fin-miroir",
+          "requires": {
+            "operator": "hasItem",
+            "item": "Miroir de mica"
+          }
+        },
+        {
+          "label": "Placer le noyau de verre dans l'empreinte.",
+          "target": "fin-noyau",
+          "requires": {
+            "operator": "hasItem",
+            "item": "Noyau de verre"
+          }
+        },
+        {
+          "label": "Répondre par une note et compter sur ta Chance.",
+          "testLuck": {
+            "luckyTarget": "fin-voix",
+            "unluckyTarget": "fin-fausse-note"
+          }
+        },
+        {
+          "label": "Briser la cloche avant qu'elle ne sonne encore.",
+          "target": "fin-silence"
+        }
+      ]
+    },
+    "fin-accord": {
+      "title": "Une note partagée",
+      "category": "fin",
+      "text": "Le fil de cuivre se tend et vibre à l'unisson de ton souffle. La cloche émet une note claire qui remonte le puits sans l'écho déformé. Au village, les habitants se remettent à fredonner ; chacun retrouve une mélodie différente, et aucune ne domine les autres. Nima promet que la cloche ne sera plus jamais laissée seule sous la terre. Le danger est passé, mais Aigremorne devra apprendre à veiller ensemble sur le son qu'il a retrouvé.\n\nQuand tu remontes, les villageois t'attendent sans applaudir : ils chantent, encore maladroitement, comme s'ils réapprenaient à partager l'air. Un enfant invente une nouvelle phrase musicale et les adultes la reprennent. Nima accroche le fil de cuivre dans l'atelier comme rappel de cette nuit. La cloche reste sous le puits, mais son rôle a changé : elle n'appelle plus dans le vide, elle répond au village.",
+      "ending": true
+    },
+    "fin-miroir": {
+      "title": "La lumière rendue",
+      "category": "fin",
+      "text": "Tu inclines le miroir de mica. Le premier rayon qu'il capte se divise en éclats qui traversent la cloche sans la frapper. Les voix s'en échappent une à une, non comme un cri, mais comme des souvenirs qui retrouvent leur propriétaire. Orven t'attend en haut et reconnaît dans la dernière note la chanson de sa mère. Le miroir se fend, mais le puits redevient silencieux. Le village gardera la trace de cette nuit dans les refrains qu'il choisira de transmettre.\n\nLa lumière quitte la fissure et s'éteint au moment où le jour se lève. Orven n'essaie pas de réparer le miroir ; il te remercie de lui avoir rendu une voix qu'il croyait oubliée. Quelques habitants se souviennent d'airs différents, certains incomplets, d'autres si anciens qu'ils n'en connaissent pas l'origine. Ils décident de se réunir chaque saison près du puits, non pour surveiller une menace, mais pour écouter les chansons de chacun.",
+      "ending": true
+    },
+    "fin-noyau": {
+      "title": "Le cœur du puits",
+      "category": "fin",
+      "text": "Le noyau s'emboîte dans l'empreinte et absorbe le grondement. La cloche cesse de vibrer ; le sol cesse aussi de trembler. Les voix reviennent au village, mais la pierre conserve un faible battement, comme un cœur endormi. Nima et Orven comprennent qu'il faudra revenir vérifier le puits à chaque saison. Tu remontes avec la certitude d'avoir apaisé le danger, sans prétendre avoir effacé toute sa mémoire.\n\nLe fragment se fond dans l'anneau et perd sa couleur. La crue ancienne ne menace plus Aigremorne, mais le mécanisme continuera d'avoir besoin d'attention. Nima organise un tour de garde et Orven apprend aux plus jeunes à reconnaître le rythme calme de la cloche. Tu quittes le village au matin ; derrière toi, les habitants reprennent leurs chants sans chercher à retrouver exactement ceux d'autrefois.",
+      "ending": true
+    },
+    "fin-voix": {
+      "title": "Le refrain retrouvé",
+      "category": "fin",
+      "text": "Tu inspires et réponds à la cloche par une note que tu ne savais pas connaître. Elle tremble, puis la répète sans la déformer. Le son remonte jusqu'au village et les habitants le reprennent à leur manière. Ta voix se fatigue, mais la cloche n'appelle plus personne : elle écoute. Au matin, Nima commence à enseigner le refrain aux enfants, afin qu'il ne repose jamais sur une seule personne.\n\nLa première réponse vient d'Orven, puis une voix hésitante s'ajoute à la sienne. D'autres suivent, parfois fausses, mais chacune trouve sa place dans l'écho. La cloche s'apaise sans perdre sa mémoire. Tu ne peux pas rapporter une preuve de ce qui s'est passé ; tu rapportes seulement un nouveau refrain, que le village modifie déjà en le chantant. Nima te dit que c'est mieux ainsi : une chanson vivante ne reste jamais tout à fait la même.",
+      "ending": true
+    },
+    "fin-fausse-note": {
+      "title": "L'écho brisé",
+      "category": "fin",
+      "text": "Ta note dévie au dernier instant. La cloche la renvoie en une rafale qui secoue les parois et te force à te jeter au sol. Quand le silence revient, la vibration a diminué, mais les voix restent enfermées. Tu peux remonter vivant et prévenir Nima ; elle pourra préparer une autre tentative avec le village. La nuit est sauvée, pas la mélodie. Au-dessus de toi, quelqu'un fredonne un air dont il ne se rappelle plus les paroles.\n\nLa cloche ne sonnera plus avant l'aube, mais les fissures du bassin se sont élargies. Tu ressors épuisé et racontes à Nima ce que tu as compris : il faut une réponse collective, pas une voix isolée. Elle n'abandonne pas. Dès le lendemain, elle réunit les habitants pour qu'ils essaient ensemble, en commençant par les airs dont ils se souviennent encore. La première tentative a échoué, mais tu as découvert comment reprendre la quête sans affronter seul le puits.",
+      "ending": true
+    },
+    "fin-silence": {
+      "title": "Le prix du silence",
+      "category": "fin",
+      "text": "Tu frappes la cloche. Une fissure blanche la traverse et toutes les voix libérées se mêlent dans un seul souffle. La pression retombe d'un coup ; l'eau ne montera plus, mais le dernier son disparaît avec la cloche. Aigremorne retrouve ses souvenirs, sans retrouver les chansons qui les accompagnaient. Nima ne te reproche pas ton choix. Elle demande seulement que le village invente désormais ses propres refrains.\n\nLe bassin se remplit d'une eau claire, puis se stabilise bien en dessous des maisons. Orven vérifie les parois et confirme que le danger de crue est écarté. Les habitants se rappellent les paroles de leurs chansons, mais la musique qui les portait a disparu. Le soir, Nima demande à chacun de composer une nouvelle mélodie. Le résultat est désordonné et parfois drôle ; personne ne prétend remplacer les airs perdus, mais le village recommence à chanter.",
+      "ending": true
+    }
+  }
+}

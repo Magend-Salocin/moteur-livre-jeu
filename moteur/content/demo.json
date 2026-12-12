@@ -30,7 +30,7 @@
         "bonus": 6
       },
       "startingProvisions": 2,
-      "startingSpells": 6
+      "startingSkillPoints": 6
     },
     "combat": {
       "attackDice": 2,

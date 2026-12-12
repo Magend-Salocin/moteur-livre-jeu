@@ -588,6 +588,17 @@ input:focus-visible {
   line-height: 1.4;
 }
 
+.spell-learning-note {
+  color: #5a6259;
+  line-height: 1.45;
+}
+
+.spell-status {
+  flex: 0 0 auto;
+  color: #294d37;
+  font-weight: 700;
+}
+
 .spell-result {
   padding: 12px 14px;
   border-left: 3px solid #6c8069;
@@ -902,5 +913,10 @@ body {
 @media (max-width: 700px) {
   .reader::before {
     inset: 5px;
+  }
+
+  .menu-view .spell-card {
+    align-items: stretch;
+    flex-direction: column;
   }
 }

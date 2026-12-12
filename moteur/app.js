@@ -2,6 +2,7 @@
 
 const requestedScenario = new URLSearchParams(window.location.search).get("scenario");
 const DATA_URL = requestedScenario || "content/demo.json";
+const SPELL_LEARNING_COST = 1;
 
 const elements = {
   loading: document.getElementById("loading-state"),
@@ -60,10 +61,13 @@ function validateGame(data) {
   }
   const characterRules = data.rules?.character || {};
   const sorcererAllowed = characterRules.allowSorcerer !== false;
-  const startingSpells = characterRules.startingSpells ?? 6;
+  const startingSkillPoints = characterRules.startingSkillPoints ?? characterRules.startingSpells ?? 6;
+  if (!Number.isInteger(startingSkillPoints) || startingSkillPoints < 0) {
+    throw new Error("Les points de compétence de départ doivent être un entier positif ou nul.");
+  }
   if (!Array.isArray(data.spells)) data.spells = [];
-  if (sorcererAllowed && data.spells.length < startingSpells) {
-    throw new Error("Le scénario doit fournir au moins six formules pour le mode Sorcier.");
+  if (sorcererAllowed && data.spells.length === 0) {
+    throw new Error("Le scénario doit fournir au moins une formule pour le mode Sorcier.");
   }
 
   for (const [id, page] of Object.entries(data.pages)) {
@@ -105,6 +109,7 @@ function newGameState() {
     classMode: null,
     playerName: game.player.name || "Aventurier",
     learnedSpells: [],
+    skillPoints: 0,
     provisions: 2,
     setupComplete: false,
     inventory: [...(game.player.inventory || [])],
@@ -141,6 +146,11 @@ function loadState() {
     parsed.learnedSpells = Array.isArray(parsed.learnedSpells)
       ? parsed.learnedSpells.filter(code => (game.spells || []).some(spell => spell.code === code))
       : [];
+    if (!Number.isInteger(parsed.skillPoints) || parsed.skillPoints < 0) {
+      parsed.skillPoints = parsed.classMode === "sorcerer"
+        ? Math.max(0, getCharacterRules().startingSkillPoints - parsed.learnedSpells.length)
+        : 0;
+    }
     parsed.maxStats = parsed.maxStats || { ...parsed.stats };
     parsed.provisions = Number.isInteger(parsed.provisions) ? parsed.provisions : 2;
     return parsed;
@@ -180,6 +190,9 @@ function renderMenu(view) {
     }
     elements.menuView.append(stats);
     elements.menuView.append(makeElement("p", "provisions-count", `Provisions : ${state.provisions} repas`));
+    if (state.classMode === "sorcerer") {
+      elements.menuView.append(makeElement("p", "magic-cost", `Points de compétence : ${state.skillPoints}`));
+    }
     return;
   }
 
@@ -196,15 +209,39 @@ function renderMenu(view) {
   }
 
   if (view === "spells") {
-    elements.menuView.append(makeElement("h3", "", "Formules apprises"));
-    const learned = (game.spells || []).filter(spell => state.learnedSpells.includes(spell.code));
-    if (learned.length === 0) {
-      elements.menuView.append(makeElement("p", "", "Aucune formule apprise."));
+    elements.menuView.append(
+      makeElement("h3", "", "Grimoire"),
+      makeElement("p", "magic-cost", `Points de compétence disponibles : ${state.skillPoints}`),
+      makeElement("p", "spell-learning-note", `Apprendre une formule coûte ${SPELL_LEARNING_COST} point. Son lancement coûte de l'Endurance.`)
+    );
+    if (state.combat) {
+      elements.menuView.append(makeElement("p", "spell-learning-note", "Tu pourras apprendre une formule après le combat."));
+    }
+    const spells = game.spells || [];
+    if (spells.length === 0) {
+      elements.menuView.append(makeElement("p", "", "Aucune formule n'est proposée dans ce scénario."));
       return;
     }
-    const list = makeElement("ul", "menu-inventory");
-    for (const spell of learned) {
-      list.append(makeElement("li", "", `${spell.code} — ${spell.name} · ${spell.cost} END`));
+    const list = makeElement("ul", "spell-list");
+    for (const spell of spells) {
+      const learned = state.learnedSpells.includes(spell.code);
+      const item = makeElement("li", "spell-card");
+      const details = makeElement("div", "spell-details");
+      details.append(
+        makeElement("strong", "", `${spell.code} — ${spell.name}`),
+        makeElement("span", "", `Lancement : ${spell.cost} END${spell.requiredItem ? ` · Objet requis : ${spell.requiredItem}` : ""}`),
+        makeElement("span", "spell-description", spell.description || "")
+      );
+      if (learned) {
+        item.append(details, makeElement("span", "spell-status", "Apprise"));
+      } else {
+        const button = makeElement("button", "button", `Apprendre (${SPELL_LEARNING_COST} point)`);
+        button.type = "button";
+        button.disabled = state.skillPoints < SPELL_LEARNING_COST || Boolean(state.combat);
+        button.addEventListener("click", () => learnSpell(spell));
+        item.append(details, button);
+      }
+      list.append(item);
     }
     elements.menuView.append(list);
     return;
@@ -285,6 +322,16 @@ function applyEffects(effects) {
       } else if (effect.operation !== "add") {
         throw new Error(`Opération d'inventaire inconnue : ${effect.operation}`);
       }
+    } else if (effect.type === "skillPoints") {
+      if (effect.forClass && !["sorcerer", "warrior"].includes(effect.forClass)) {
+        throw new Error(`Profil invalide pour la récompense de compétence : ${effect.forClass}`);
+      }
+      if (effect.forClass && effect.forClass !== state.classMode) continue;
+      if (!Number.isInteger(effect.value) || effect.value <= 0) {
+        throw new Error("Une récompense de compétence doit être un nombre entier positif.");
+      }
+      state.skillPoints += effect.value;
+      state.lastMessage = `Tu gagnes ${effect.value} point${effect.value === 1 ? "" : "s"} de compétence.`;
     } else {
       throw new Error(`Type d'effet inconnu : ${effect.type}`);
     }
@@ -319,7 +366,8 @@ function renderChoices(page) {
           const lucky = roll.total <= state.stats.chance;
           state.stats.chance -= 1;
           applyEffects(choice.effects);
-          state.lastMessage = `Test de Chance : ${roll.rolls.join(" + ")} = ${roll.total}. ${lucky ? "Chanceux." : "Malchanceux."}`;
+          const luckMessage = `Test de Chance : ${roll.rolls.join(" + ")} = ${roll.total}. ${lucky ? "Chanceux." : "Malchanceux."}`;
+          state.lastMessage = [state.lastMessage, luckMessage].filter(Boolean).join(" ");
           navigateTo(lucky ? choice.testLuck.luckyTarget : choice.testLuck.unluckyTarget);
           return;
         }
@@ -361,7 +409,7 @@ function getCharacterRules() {
     endurance: rules.endurance || { dice: 2, bonus: 12 },
     luck: rules.luck || { dice: 1, bonus: 6 },
     startingProvisions: rules.startingProvisions ?? 2,
-    startingSpells: rules.startingSpells ?? 6,
+    startingSkillPoints: rules.startingSkillPoints ?? rules.startingSpells ?? 6,
     allowSorcerer: rules.allowSorcerer !== false
   };
 }
@@ -507,13 +555,14 @@ function renderSpellSelection() {
     checkbox.value = spell.code;
     checkbox.addEventListener("change", () => {
       const checked = elements.spellChoices.querySelectorAll("input:checked").length;
-      if (checked > getCharacterRules().startingSpells) checkbox.checked = false;
+      if (checked > getCharacterRules().startingSkillPoints) checkbox.checked = false;
       updateSpellSelectionCount();
     });
     const info = makeElement("span", "spell-option-info");
     info.append(
       makeElement("strong", "", `${spell.code} — ${spell.name}`),
-      makeElement("span", "", `${spell.cost} END${spell.requiredItem ? ` · Objet : ${spell.requiredItem}` : ""}`)
+      makeElement("span", "", `Apprentissage : ${SPELL_LEARNING_COST} point · Lancement : ${spell.cost} END${spell.requiredItem ? ` · Objet : ${spell.requiredItem}` : ""}`),
+      makeElement("span", "spell-description", spell.description || "")
     );
     label.append(checkbox, info);
     elements.spellChoices.append(label);
@@ -524,8 +573,8 @@ function renderSpellSelection() {
 function updateSpellSelectionCount() {
   const count = elements.spellChoices.querySelectorAll("input:checked").length;
   const legend = elements.spellSelection.querySelector("legend");
-  const maximum = getCharacterRules().startingSpells;
-  legend.textContent = `Choisis ${maximum} formules (${count}/${maximum})`;
+  const maximum = getCharacterRules().startingSkillPoints;
+  legend.textContent = `Formules apprises : ${count} · Points restants après création : ${maximum - count}/${maximum}`;
 }
 
 function toggleSpellSelection() {
@@ -539,14 +588,16 @@ function createCharacter(event) {
   elements.setupMessage.hidden = true;
   const classMode = elements.form.elements.classMode.value;
   const characterRules = getCharacterRules();
-  const learnedSpells = [...elements.spellChoices.querySelectorAll("input:checked")].map(input => input.value);
+  const learnedSpells = classMode === "sorcerer"
+    ? [...elements.spellChoices.querySelectorAll("input:checked")].map(input => input.value)
+    : [];
   if (classMode === "sorcerer" && !characterRules.allowSorcerer) {
     elements.setupMessage.textContent = "Le mode Sorcier n'est pas activé pour ce scénario.";
     elements.setupMessage.hidden = false;
     return;
   }
-  if (classMode === "sorcerer" && learnedSpells.length !== characterRules.startingSpells) {
-    elements.setupMessage.textContent = `Un Sorcier doit choisir exactement ${characterRules.startingSpells} formules.`;
+  if (classMode === "sorcerer" && learnedSpells.length > characterRules.startingSkillPoints) {
+    elements.setupMessage.textContent = `Tu ne peux pas dépenser plus de ${characterRules.startingSkillPoints} points de compétence à la création.`;
     elements.setupMessage.hidden = false;
     return;
   }
@@ -561,6 +612,9 @@ function createCharacter(event) {
     classMode,
     playerName: elements.playerName.value.trim() || "Aventurier",
     learnedSpells,
+    skillPoints: classMode === "sorcerer"
+      ? characterRules.startingSkillPoints - learnedSpells.length
+      : 0,
     stats: { habilete: skill, endurance, chance },
     maxStats: { habilete: skill, endurance, chance },
     provisions: characterRules.startingProvisions
@@ -636,6 +690,29 @@ function castSpell(spell) {
   render();
 }
 
+function learnSpell(spell) {
+  if (state.classMode !== "sorcerer") {
+    showError("Seul un Sorcier peut apprendre des formules.");
+    return;
+  }
+  if (state.combat) {
+    showError("Tu ne peux pas apprendre de formule pendant un combat.");
+    return;
+  }
+  if (state.learnedSpells.includes(spell.code)) {
+    showError("Cette formule est déjà apprise.");
+    return;
+  }
+  if (state.skillPoints < SPELL_LEARNING_COST) {
+    showError("Tu n'as pas assez de points de compétence pour apprendre cette formule.");
+    return;
+  }
+  state.skillPoints -= SPELL_LEARNING_COST;
+  state.learnedSpells.push(spell.code);
+  state.lastMessage = `${spell.name} apprise.`;
+  render();
+}
+
 function renderMagic() {
   elements.magic.replaceChildren();
   const isSorcerer = state.classMode === "sorcerer";
@@ -644,7 +721,8 @@ function renderMagic() {
 
   elements.magic.append(
     makeElement("h2", "", "Formules magiques"),
-    makeElement("p", "magic-cost", `Endurance disponible : ${state.stats.endurance}`)
+    makeElement("p", "magic-cost", `Endurance disponible : ${state.stats.endurance}`),
+    makeElement("p", "magic-cost", `Points de compétence : ${state.skillPoints} · 1 point pour apprendre une formule`)
   );
   const learnedSpells = (game.spells || []).filter(spell => state.learnedSpells.includes(spell.code));
   if (learnedSpells.length === 0) {

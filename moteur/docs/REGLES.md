@@ -7,7 +7,7 @@ Le moteur prend en charge les règles de création, combat, chance et magie déc
 - **Guerrier** : Habileté = 1d6 + 6.
 - **Sorcier** : Habileté = 1d6 + 4.
 - Les deux profils : Endurance = 2d6 + 12 ; Chance = 1d6 + 6.
-- Le Sorcier choisit six formules dans le catalogue JSON. Le profil Guerrier n'a pas accès à la magie.
+- Le Sorcier reçoit six points de compétence par défaut et peut apprendre des formules du catalogue à raison d'un point par formule. Il peut conserver des points et apprendre d'autres formules depuis le menu Grimoire, hors combat. Le profil Guerrier n'a pas accès à la magie.
 - Les valeurs de départ servent de plafond aux restaurations ordinaires.
 - Le personnage commence avec deux repas. Une page doit explicitement autoriser le repas et indiquer les points d'Endurance restaurés.
 
@@ -21,7 +21,7 @@ Après une blessure, le joueur peut tenter sa Chance en lançant 2d6. Le test r�
 
 ## Magie
 
-Les formules sont déclarées dans `spells` dans le JSON du scénario. Une formule connaît son code, son coût d'Endurance, sa description courte, un objet requis éventuel et un effet moteur. Le moteur vérifie le profil Sorcier, les formules apprises, l'Endurance disponible et l'objet requis avant de déduire le coût. Un objet est conservé sauf si `consumeItem` vaut `true`.
+Les formules sont déclarées dans `spells` dans le JSON du scénario. Une formule connaît son code, son coût d'Endurance, sa description courte, un objet requis éventuel et un effet moteur. Le moteur vérifie le profil Sorcier, les formules apprises, l'Endurance disponible et l'objet requis avant de déduire le coût de lancement. Les points de compétence peuvent être accordés par les choix du scénario. Un objet est conservé sauf si `consumeItem` vaut `true`.
 
 Effets disponibles dans la démo : `heal` (récupération plafonnée à l'Endurance de départ), `damage` (dégât à l'adversaire en combat), `skill` (bonus au prochain assaut) et `luck` (récupération plafonnée à la Chance de départ). D'autres effets narratifs se résolvent par les choix et conditions des pages, pas par du texte de formule intégré au moteur.
 

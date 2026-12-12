@@ -35,7 +35,8 @@ Le format des pages, des conditions et des combats est décrit dans [`docs/FORMA
 - Effets de choix pour ajouter/modifier une caractéristique ou gérer un objet.
 - Création des caractéristiques selon le profil Guerrier ou Sorcier.
 - Combat au tour par tour avec assauts opposés, Endurance et tests de Chance.
-- Formules configurables, coût en Endurance, catalyseur éventuel et effets.
+- Grimoire listant toutes les formules ; apprentissage contre des points de compétence et lancement contre de l'Endurance.
+- Formules configurables, catalyseur éventuel et effets.
 - Repas autorisés par une page et plafonds de restauration.
 - Menu avec fiche personnage, carte des pages découvertes et inventaire.
 - Navigation arrière, sauvegarde automatique locale et remise à zéro.
