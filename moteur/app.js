@@ -773,14 +773,14 @@ function startNewAdventure() {
 async function start() {
   elements.retry.addEventListener("click", () => window.location.reload());
   if (requestedScenario) {
-    elements.brand.href = "/histoires/";
+    elements.brand.href = "../histoires/";
     elements.brand.textContent = "Histoires";
     elements.brand.setAttribute("aria-label", "Retour au catalogue des histoires");
   }
   try {
     let dataUrl = DATA_URL;
     if (requestedScenario) {
-      const scenarioUrl = new URL(requestedScenario, window.location.origin);
+      const scenarioUrl = new URL(requestedScenario, window.location.href);
       if (scenarioUrl.origin !== window.location.origin) {
         throw new Error("Le scénario doit être servi depuis le même site que le moteur.");
       }

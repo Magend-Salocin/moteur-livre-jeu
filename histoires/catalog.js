@@ -18,7 +18,7 @@ async function loadStories() {
       status.textContent = story.status || "Prête à jouer";
       const link = document.createElement("a");
       link.className = "button button-primary";
-      link.href = `../moteur/index.html?scenario=${encodeURIComponent(`/histoires/${story.path}`)}`;
+      link.href = `../moteur/index.html?scenario=${encodeURIComponent(`../histoires/${story.path}`)}`;
       link.textContent = "Jouer cette histoire";
       card.append(title, status, link);
       list.append(card);
