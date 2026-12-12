@@ -3,6 +3,7 @@
 const requestedScenario = new URLSearchParams(window.location.search).get("scenario");
 const DATA_URL = requestedScenario || "content/demo.json";
 const SPELL_LEARNING_COST = 1;
+const APP_VERSION = "0.1.0-beta.1";
 
 const elements = {
   loading: document.getElementById("loading-state"),
@@ -244,6 +245,21 @@ function renderMenu(view) {
       list.append(item);
     }
     elements.menuView.append(list);
+    return;
+  }
+
+  if (view === "info") {
+    const version = makeElement("p", "info-version");
+    version.append(
+      makeElement("strong", "", `Version ${APP_VERSION}`),
+      makeElement("span", "beta-badge", "Bêta")
+    );
+    elements.menuView.append(
+      makeElement("h3", "", "À propos du lecteur"),
+      version,
+      makeElement("p", "info-description", "Cette version est en phase de test. Certaines fonctions et règles peuvent encore évoluer."),
+      makeElement("p", "info-description", "La progression est sauvegardée localement dans le navigateur, sur cet appareil.")
+    );
     return;
   }
 

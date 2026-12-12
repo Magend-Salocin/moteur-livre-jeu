@@ -38,7 +38,7 @@ Le format des pages, des conditions et des combats est décrit dans [`docs/FORMA
 - Grimoire listant toutes les formules ; apprentissage contre des points de compétence et lancement contre de l'Endurance.
 - Formules configurables, catalyseur éventuel et effets.
 - Repas autorisés par une page et plafonds de restauration.
-- Menu avec fiche personnage, carte des pages découvertes et inventaire.
+- Menu avec fiche personnage, carte des pages découvertes, inventaire, grimoire et informations de version.
 - Navigation arrière, sauvegarde automatique locale et remise à zéro.
 - Interface responsive utilisable sur téléphone.
 
