@@ -16,9 +16,9 @@ Présenter le héros, lui faire choisir ses aptitudes et l'envoyer vers Brennefo
 
 Écrit : [../textes/acte-1-la-grotte.md](../textes/acte-1-la-grotte.md). Quinze paragraphes, sans combat. Le joueur choisit son nom et deux aptitudes sur cinq, découvre le carnet, l'épée ébréchée et l'inscription.
 
-## Acte 2 : La descente vers la vallée
+## Acte 2 : De la montagne à la route
 
-Écrit : [../textes/acte-2-la-descente.md](../textes/acte-2-la-descente.md). Dix-huit paragraphes. Trois routes (les crêtes, le ravin, le gué réservé au Cartographe), un combat évitable contre un loup-ronce, Ansel le colporteur blessé, une nuit au camp et un rêve du siège. Une défaite renvoie à la grotte.
+Conception : [00b-acte-2.md](00b-acte-2.md). Texte : [../textes/acte-2-la-route.md](../textes/acte-2-la-route.md). Quatre étapes (montagne, plaine, forêt, soir), trois détours possibles, quatre compagnons à recruter, et la délégation par test d'Influence.
 
 ## Mécaniques à reprendre
 

@@ -3,7 +3,7 @@
 const requestedScenario = new URLSearchParams(window.location.search).get("scenario");
 const DATA_URL = requestedScenario || "content/demo.json";
 const SPELL_LEARNING_COST = 1;
-const APP_VERSION = "0.1.0-beta.1";
+const APP_VERSION = "0.2.0-beta.1";
 
 const elements = {
   loading: document.getElementById("loading-state"),
@@ -81,9 +81,14 @@ function validateGame(data) {
       }
     } else {
       for (const choice of page.choices || []) {
-        const targets = choice.testLuck
-          ? [choice.testLuck.luckyTarget, choice.testLuck.unluckyTarget]
-          : [choice.target];
+        let targets = [choice.target];
+        if (choice.testLuck) targets = [choice.testLuck.luckyTarget, choice.testLuck.unluckyTarget];
+        if (choice.test) {
+          if (typeof choice.test.stat !== "string") {
+            throw new Error(`La page ${id} définit un test sans caractéristique.`);
+          }
+          targets = [choice.test.successTarget, choice.test.failureTarget];
+        }
         for (const target of targets) {
           if (!data.pages[target]) {
             throw new Error(`La page ${id} référence la destination inexistante ${target}.`);
@@ -161,6 +166,22 @@ function loadState() {
   }
 }
 
+// Une caractéristique sans libellé est cachée au joueur, sauf si le scénario ne définit aucun libellé.
+function isVisibleStat(key) {
+  if (!game.statLabels) return true;
+  return Object.prototype.hasOwnProperty.call(game.statLabels, key);
+}
+
+function scenarioStats() {
+  return { ...(game.player.stats || {}) };
+}
+
+function matchesPattern(key, patterns) {
+  return patterns.some(pattern => pattern.endsWith("*")
+    ? key.startsWith(pattern.slice(0, -1))
+    : key === pattern);
+}
+
 function makeElement(tag, className, text) {
   const element = document.createElement(tag);
   if (className) element.className = className;
@@ -182,6 +203,7 @@ function renderMenu(view) {
     );
     const stats = makeElement("dl", "stats menu-stats");
     for (const [key, value] of Object.entries(state.stats)) {
+      if (!isVisibleStat(key)) continue;
       const label = (game.statLabels && game.statLabels[key]) || key;
       const max = state.maxStats[key];
       stats.append(
@@ -280,8 +302,16 @@ function renderMenu(view) {
   elements.menuView.append(route);
 }
 
+// Une liste de conditions doit être entièrement remplie.
 function checkRequirement(requirement) {
-  if (!requirement) return { allowed: true };
+  if (!requirement) return { allowed: true, hidden: false };
+  if (Array.isArray(requirement)) {
+    for (const single of requirement) {
+      const result = checkRequirement(single);
+      if (!result.allowed) return result;
+    }
+    return { allowed: true, hidden: false };
+  }
   const value = state.stats[requirement.stat];
   const target = requirement.value;
   let allowed = false;
@@ -309,6 +339,7 @@ function checkRequirement(requirement) {
   };
   return {
     allowed,
+    hidden: Boolean(requirement.stat) && !isVisibleStat(requirement.stat),
     reason: requirement.item
       ? `Objet requis : ${requirement.item}`
       : `Requis : ${label} ${operators[requirement.operator] || requirement.operator} ${target}`
@@ -338,6 +369,9 @@ function applyEffects(effects) {
       } else if (effect.operation !== "add") {
         throw new Error(`Opération d'inventaire inconnue : ${effect.operation}`);
       }
+    } else if (effect.type === "provisions") {
+      if (!Number.isInteger(effect.value)) throw new Error("Un effet de provisions doit être un nombre entier.");
+      state.provisions = Math.max(0, state.provisions + effect.value);
     } else if (effect.type === "skillPoints") {
       if (effect.forClass && !["sorcerer", "warrior"].includes(effect.forClass)) {
         throw new Error(`Profil invalide pour la récompense de compétence : ${effect.forClass}`);
@@ -354,20 +388,57 @@ function applyEffects(effects) {
   }
 }
 
+// Effets appliqués à l'arrivée sur une page, éventuellement sous condition.
+function enterPage(pageId) {
+  for (const entry of game.pages[pageId]?.onEnter || []) {
+    if (checkRequirement(entry.requires).allowed) applyEffects(entry.effects);
+  }
+}
+
 function navigateTo(pageId) {
   state.history.push(state.pageId);
   state.pageId = pageId;
   if (!state.visited.includes(pageId)) state.visited.push(pageId);
   state.combat = null;
+  enterPage(pageId);
   render();
+}
+
+// Recommence l'aventure à la page indiquée en conservant les caractéristiques listées.
+function restartLoop(loop, target) {
+  const keep = loop.keep || [];
+  const kept = Object.fromEntries(Object.entries(state.stats).filter(([key]) => matchesPattern(key, keep)));
+  const keptItems = state.inventory.filter(item => (loop.keepItems || []).includes(item));
+  const baseStats = Object.fromEntries(
+    Object.keys(state.maxStats).map(key => [key, state.maxStats[key]])
+  );
+  state = {
+    ...newGameState(),
+    pageId: target,
+    visited: [target],
+    setupComplete: true,
+    classMode: state.classMode,
+    playerName: state.playerName,
+    stats: { ...scenarioStats(), ...baseStats, ...kept },
+    maxStats: state.maxStats,
+    inventory: [...new Set([...(game.player.inventory || []), ...keptItems])],
+    provisions: getCharacterRules().startingProvisions,
+    lastMessage: loop.message || null
+  };
+  enterPage(target);
+  render();
+  window.scrollTo({ top: 0 });
 }
 
 function renderChoices(page) {
   const list = makeElement("ul", "choices");
   const choices = page.choices || [];
+  let shown = 0;
   for (const choice of choices) {
-    const item = makeElement("li");
     const result = checkRequirement(choice.requires);
+    if (!result.allowed && (result.hidden || choice.hideIfLocked)) continue;
+    shown += 1;
+    const item = makeElement("li");
     const button = makeElement("button", "choice", choice.label);
     button.type = "button";
     button.disabled = !result.allowed;
@@ -387,7 +458,22 @@ function renderChoices(page) {
           navigateTo(lucky ? choice.testLuck.luckyTarget : choice.testLuck.unluckyTarget);
           return;
         }
+        if (choice.test) {
+          const stat = choice.test.stat;
+          const label = (game.statLabels && game.statLabels[stat]) || stat;
+          const roll = rollD6(choice.test.dice || 2);
+          const success = roll.total <= Number(state.stats[stat] || 0);
+          applyEffects(choice.effects);
+          const testMessage = `Test d'${label} : ${roll.rolls.join(" + ")} = ${roll.total}. ${success ? "Réussi." : "Échoué."}`;
+          state.lastMessage = [state.lastMessage, testMessage].filter(Boolean).join(" ");
+          navigateTo(success ? choice.test.successTarget : choice.test.failureTarget);
+          return;
+        }
         applyEffects(choice.effects);
+        if (choice.loop) {
+          restartLoop(choice.loop, choice.target);
+          return;
+        }
         navigateTo(choice.target);
       } catch (error) {
         showError(error.message);
@@ -399,7 +485,7 @@ function renderChoices(page) {
     item.append(button);
     list.append(item);
   }
-  if (choices.length === 0) {
+  if (shown === 0) {
     list.append(makeElement("li", "empty-choices", "Aucun choix n'est disponible ici."));
   }
   elements.page.append(list);
@@ -631,11 +717,12 @@ function createCharacter(event) {
     skillPoints: classMode === "sorcerer"
       ? characterRules.startingSkillPoints - learnedSpells.length
       : 0,
-    stats: { habilete: skill, endurance, chance },
+    stats: { ...scenarioStats(), habilete: skill, endurance, chance },
     maxStats: { habilete: skill, endurance, chance },
     provisions: characterRules.startingProvisions
   };
   document.querySelector('[data-menu-view="spells"]').hidden = classMode !== "sorcerer";
+  enterPage(state.pageId);
   render();
 }
 
@@ -827,6 +914,11 @@ function render() {
     elements.page.append(image);
   }
   if (page.text) elements.page.append(makeElement("p", "page-text", page.text));
+  for (const extra of page.texts || []) {
+    if (checkRequirement(extra.requires).allowed) {
+      elements.page.append(makeElement("p", "page-text", extra.text));
+    }
+  }
   renderMeal(page);
 
   elements.combat.hidden = true;
@@ -842,6 +934,7 @@ function render() {
     renderChoices(page);
   }
 
+  elements.back.hidden = game.rules?.allowBack === false;
   elements.back.disabled = state.history.length === 0;
   renderMagic();
   if (elements.menu.open) renderMenu(activeMenuView);

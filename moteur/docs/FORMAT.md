@@ -40,6 +40,28 @@ Un choix qui demande un test de Chance utilise `testLuck: { "luckyTarget": "page
 
 Une page qui autorise à manger définit `allowMeal: true` et `mealRestore` (points d'Endurance récupérés). Le moteur empêche de dépasser l'Endurance de départ et consomme un repas.
 
+## Caractéristiques de scénario et boucle
+
+- `player.stats` : caractéristiques propres au scénario (mots-clés, compteurs), ajoutées à Habileté, Endurance et Chance à la création. Toute caractéristique modifiée par un effet doit y être initialisée.
+- Si `statLabels` existe, une caractéristique sans libellé est cachée : elle n'apparaît pas dans le menu, et un choix verrouillé par elle n'est pas affiché. `hideIfLocked: true` cache aussi un choix verrouillé par une caractéristique visible.
+- `requires` accepte une liste de conditions, toutes obligatoires.
+- `rules.allowBack: false` masque le bouton de retour.
+
+Une page peut appliquer des effets à l'arrivée, et ajouter des paragraphes sous condition :
+
+```json
+{
+  "onEnter": [{ "requires": { "stat": "boucles", "operator": "gte", "value": 1 }, "effects": [] }],
+  "texts": [{ "requires": { "stat": "boucles", "operator": "gte", "value": 1 }, "text": "Vous avez déjà vécu ce moment." }]
+}
+```
+
+Un choix peut tester une caractéristique (2d6 inférieur ou égal au score) : `"test": { "stat": "influence", "successTarget": "a", "failureTarget": "b" }`. `dice` change le nombre de dés.
+
+Un choix peut relancer l'aventure en gardant une partie de l'état : `"loop": { "keep": ["apt_*", "influence"], "keepItems": [] }` avec `target`. Le moteur recrée l'état à `target` avec les caractéristiques de départ, puis restaure les clés qui correspondent aux motifs (un `*` final accepte un préfixe). Les effets du choix sont appliqués avant la relance.
+
+L'effet `{ "type": "provisions", "value": 1 }` ajoute ou retire des repas.
+
 ## Page de combat
 
 Une page de type `"combat"` définit `encounter` :

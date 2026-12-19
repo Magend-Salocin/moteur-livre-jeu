@@ -1,6 +1,6 @@
 # Acte 2 : De la montagne à la route
 
-Document de conception. Il remplace le plan du premier jet ([../textes/acte-2-la-descente.md](../textes/acte-2-la-descente.md)), dont la partie montagne (crêtes, ravin, gué, loup-ronce) reste réutilisable pour l'étape 1.
+Document de conception. Texte jouable : [../textes/acte-2-la-route.md](../textes/acte-2-la-route.md).
 
 ## Le principe
 

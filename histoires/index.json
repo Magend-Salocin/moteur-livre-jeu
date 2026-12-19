@@ -11,6 +11,12 @@
       "path": "histoire02/story.json",
       "title": "La Cloche qui buvait les voix",
       "status": "Aventure originale — environ 10 min"
+    },
+    {
+      "id": "livre1-brennefort",
+      "path": "livre1-brennefort/story.json",
+      "title": "Les Anneaux de Brennefort · Livre 1",
+      "status": "Version jouable de test, avec boucle temporelle"
     }
   ]
 }
