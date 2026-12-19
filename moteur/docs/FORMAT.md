@@ -62,6 +62,31 @@ Un choix peut relancer l'aventure en gardant une partie de l'état : `"loop": { 
 
 L'effet `{ "type": "provisions", "value": 1 }` ajoute ou retire des repas.
 
+## Heure du jour
+
+`"clock": { "stat": "heure", "dayStat": "jour" }` affiche la course du soleil sous le titre de chaque page. `heure` va de 0 à 5 : aube, matin, midi, après-midi, soir, nuit. `phases` peut renommer ces six moments. Le soleil se déplace depuis sa position précédente, ce qui montre le temps qu'a pris l'action. Les deux caractéristiques doivent être initialisées dans `player.stats` et sont modifiées par des effets, comme les autres.
+
+## Carte de la région
+
+`map` remplace la liste des pages de l'onglet Carte par une carte qui se dévoile. Une page indique son lieu avec `place`. Une page sans `place` garde le lieu précédent.
+
+```json
+{
+  "map": {
+    "title": "Des montagnes à Brennefort",
+    "width": 600,
+    "height": 760,
+    "regions": [{ "id": "foret", "type": "foret", "name": "La forêt", "label": [440, 590], "points": "0,430 600,415 600,600 0,615", "decor": [["tree", 40, 460]] }],
+    "roads": [{ "region": "foret", "points": "325,420 290,565" }],
+    "places": { "relais": { "name": "Le relais", "x": 290, "y": 565, "region": "foret" } }
+  }
+}
+```
+
+- Une région, ses routes et ses décors (`peak`, `tree`, `reed`, `grass`) apparaissent quand l'un de ses lieux a été visité. `type` choisit la couleur : `montagne`, `plaine`, `marais`, `foret`, `vallee`.
+- Le trait rouge relie les lieux de la partie en cours, dans l'ordre de passage.
+- Après une boucle, les lieux des boucles précédentes restent en gris : ce sont des souvenirs.
+
 ## Page de combat
 
 Une page de type `"combat"` définit `encounter` :

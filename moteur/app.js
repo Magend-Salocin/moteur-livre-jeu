@@ -3,7 +3,8 @@
 const requestedScenario = new URLSearchParams(window.location.search).get("scenario");
 const DATA_URL = requestedScenario || "content/demo.json";
 const SPELL_LEARNING_COST = 1;
-const APP_VERSION = "0.2.0-beta.1";
+const APP_VERSION = "0.3.0-beta.1";
+const SVG_NS = "http://www.w3.org/2000/svg";
 
 const elements = {
   loading: document.getElementById("loading-state"),
@@ -28,6 +29,7 @@ const elements = {
   back: document.getElementById("back-button"),
   menuRestart: document.getElementById("menu-restart-button"),
   openMenu: document.getElementById("open-menu-button"),
+  openMap: document.getElementById("open-map-button"),
   closeMenu: document.getElementById("close-menu-button"),
   brand: document.getElementById("brand-link"),
   menu: document.getElementById("game-menu"),
@@ -39,6 +41,7 @@ let game;
 let state;
 let storageKey;
 let activeMenuView = "character";
+let lastClockPhase = null;
 
 function showError(message) {
   elements.status.textContent = message;
@@ -119,6 +122,8 @@ function newGameState() {
     provisions: 2,
     setupComplete: false,
     inventory: [...(game.player.inventory || [])],
+    trail: [],
+    memoryPlaces: [],
     combat: null
   };
 }
@@ -159,6 +164,8 @@ function loadState() {
     }
     parsed.maxStats = parsed.maxStats || { ...parsed.stats };
     parsed.provisions = Number.isInteger(parsed.provisions) ? parsed.provisions : 2;
+    parsed.trail = Array.isArray(parsed.trail) ? parsed.trail : [];
+    parsed.memoryPlaces = Array.isArray(parsed.memoryPlaces) ? parsed.memoryPlaces : [];
     return parsed;
   } catch (error) {
     showError(`La sauvegarde n'a pas pu être lue : ${error.message}`);
@@ -187,6 +194,156 @@ function makeElement(tag, className, text) {
   if (className) element.className = className;
   if (text !== undefined) element.textContent = text;
   return element;
+}
+
+function makeSvg(tag, attributes = {}, text) {
+  const element = document.createElementNS(SVG_NS, tag);
+  for (const [name, value] of Object.entries(attributes)) element.setAttribute(name, String(value));
+  if (text !== undefined) element.textContent = text;
+  return element;
+}
+
+// ---------- Carte de la région ----------
+
+// Ajoute le lieu de la page au parcours de la boucle en cours.
+function recordPlace(pageId) {
+  const place = game.pages[pageId]?.place;
+  if (!place || !game.map?.places?.[place]) return;
+  state.trail = state.trail || [];
+  if (state.trail[state.trail.length - 1] !== place) state.trail.push(place);
+}
+
+const MAP_DECOR = {
+  peak: (x, y) => `M ${x - 11} ${y + 8} L ${x} ${y - 9} L ${x + 11} ${y + 8} M ${x - 4} ${y - 2} L ${x} ${y - 9} L ${x + 3} ${y - 3}`,
+  tree: (x, y) => `M ${x} ${y - 9} L ${x - 6} ${y + 4} L ${x + 6} ${y + 4} Z M ${x} ${y + 4} L ${x} ${y + 8}`,
+  reed: (x, y) => `M ${x - 5} ${y + 5} Q ${x - 4} ${y - 2} ${x - 6} ${y - 7} M ${x} ${y + 5} L ${x} ${y - 8} M ${x + 5} ${y + 5} Q ${x + 4} ${y - 2} ${x + 6} ${y - 6}`,
+  grass: (x, y) => `M ${x - 4} ${y + 3} L ${x - 2} ${y - 3} M ${x} ${y + 3} L ${x} ${y - 4} M ${x + 4} ${y + 3} L ${x + 2} ${y - 3}`
+};
+
+function renderRegionMap() {
+  const map = game.map;
+  const trail = (state.trail || []).filter(id => map.places[id]);
+  const seen = new Set(trail);
+  const remembered = new Set((state.memoryPlaces || []).filter(id => map.places[id] && !seen.has(id)));
+  const regionsSeen = new Set([...seen].map(id => map.places[id].region));
+  const regionsRemembered = new Set([...remembered].map(id => map.places[id].region));
+  const regionClass = id => regionsSeen.has(id) ? "" : regionsRemembered.has(id) ? " is-remembered" : null;
+  const current = trail[trail.length - 1];
+
+  elements.menuView.append(makeElement("h3", "", map.title || "Carte de la région"));
+  const svg = makeSvg("svg", {
+    viewBox: `0 0 ${map.width} ${map.height}`,
+    class: "region-map",
+    role: "img",
+    "aria-label": `Carte. Lieux visités : ${trail.map(id => map.places[id].name).join(", ") || "aucun"}.`
+  });
+  svg.append(makeSvg("rect", { x: 0, y: 0, width: map.width, height: map.height, class: "map-fog" }));
+
+  for (const region of map.regions || []) {
+    const extra = regionClass(region.id);
+    if (extra === null) continue;
+    const group = makeSvg("g", { class: `map-region map-region-${region.type}${extra}` });
+    group.append(makeSvg("polygon", { points: region.points }));
+    const decor = (region.decor || [])
+      .map(([type, x, y]) => MAP_DECOR[type] ? MAP_DECOR[type](x, y) : "")
+      .join(" ");
+    if (decor) group.append(makeSvg("path", { d: decor, class: "map-decor" }));
+    if (region.label) {
+      group.append(makeSvg("text", { x: region.label[0], y: region.label[1], class: "map-region-label" }, region.name));
+    }
+    svg.append(group);
+  }
+  for (const road of map.roads || []) {
+    const extra = regionClass(road.region);
+    if (extra !== null) svg.append(makeSvg("polyline", { points: road.points, class: `map-road${extra}` }));
+  }
+
+  const drawPlace = (id, className) => {
+    const place = map.places[id];
+    svg.append(
+      makeSvg("circle", { cx: place.x, cy: place.y, r: 5, class: `map-place ${className}` }),
+      makeSvg("text", { x: place.x + 9, y: place.y + 4, class: `map-place-label ${className}` }, place.name)
+    );
+  };
+  for (const id of remembered) drawPlace(id, "is-remembered");
+  if (trail.length > 1) {
+    svg.append(makeSvg("polyline", {
+      points: trail.map(id => `${map.places[id].x},${map.places[id].y}`).join(" "),
+      class: "map-trail"
+    }));
+  }
+  for (const id of seen) drawPlace(id, id === current ? "is-current" : "is-visited");
+  if (current) {
+    const place = map.places[current];
+    svg.append(makeSvg("circle", { cx: place.x, cy: place.y, r: 11, class: "map-current-ring" }));
+  }
+  const compassX = map.width - 34;
+  svg.append(
+    makeSvg("path", { d: `M ${compassX} 18 L ${compassX - 7} 40 L ${compassX} 35 L ${compassX + 7} 40 Z`, class: "map-compass" }),
+    makeSvg("text", { x: compassX, y: 56, class: "map-compass-label" }, "N")
+  );
+
+  elements.menuView.append(svg);
+  elements.menuView.append(makeElement("p", "map-description", remembered.size
+    ? "Le trait rouge suit votre chemin depuis la grotte. En gris, des lieux dont vous vous souvenez sans y être allé cette fois."
+    : "Le trait rouge suit votre chemin depuis la grotte. La carte se dévoile à mesure que vous avancez."));
+}
+
+// ---------- Course du soleil ----------
+
+const DEFAULT_CLOCK_PHASES = ["Aube", "Matin", "Midi", "Après-midi", "Soir", "Nuit"];
+const CLOCK_ROTATIONS = [0, 45, 90, 135, 180, 215];
+
+function renderClock() {
+  const clock = game.clock;
+  if (!clock) return;
+  const phase = state.stats[clock.stat];
+  if (!Number.isInteger(phase) || phase < 0 || phase >= CLOCK_ROTATIONS.length) return;
+  const names = clock.phases || DEFAULT_CLOCK_PHASES;
+  const day = clock.dayStat ? state.stats[clock.dayStat] : null;
+  const isNight = phase === CLOCK_ROTATIONS.length - 1;
+  const previous = lastClockPhase;
+  lastClockPhase = phase;
+
+  // Le soleil part de sa position précédente ; s'il a changé de jour, il se relève à l'est.
+  let startRotation = CLOCK_ROTATIONS[phase];
+  if (previous !== null && previous !== phase) {
+    startRotation = phase > previous ? CLOCK_ROTATIONS[previous] : -35;
+  }
+
+  const wrapper = makeElement("div", `sky-clock sky-phase-${phase}`);
+  const svg = makeSvg("svg", { viewBox: "0 0 200 72", class: "sky-clock-art", "aria-hidden": "true" });
+  const clipId = "sky-clip";
+  const defs = makeSvg("defs");
+  const clip = makeSvg("clipPath", { id: clipId });
+  clip.append(makeSvg("rect", { x: 0, y: 0, width: 200, height: 62 }));
+  defs.append(clip);
+  svg.append(defs);
+
+  const stars = makeSvg("g", { class: `sky-stars${isNight ? " is-visible" : ""}` });
+  for (const [x, y] of [[22, 14], [48, 30], [76, 9], [128, 20], [160, 34], [182, 12], [140, 44]]) {
+    stars.append(makeSvg("circle", { cx: x, cy: y, r: 0.9 }));
+  }
+  svg.append(stars, makeSvg("path", { d: "M 46 62 A 54 54 0 0 1 154 62", class: "sky-arc" }));
+
+  const sky = makeSvg("g", { "clip-path": `url(#${clipId})` });
+  const sun = makeSvg("g", { class: "sky-sun" });
+  sun.append(makeSvg("circle", { cx: 46, cy: 62, r: 11, class: "sky-sun-glow" }), makeSvg("circle", { cx: 46, cy: 62, r: 6.5, class: "sky-sun-core" }));
+  sun.style.transform = `rotate(${startRotation}deg)`;
+  const moon = makeSvg("path", {
+    d: "M 104 6 A 8 8 0 1 0 110 19 A 6.5 6.5 0 1 1 104 6 Z",
+    class: `sky-moon${previous === CLOCK_ROTATIONS.length - 1 || (previous === null && isNight) ? " is-visible" : ""}`
+  });
+  sky.append(sun, moon);
+  svg.append(sky, makeSvg("path", { d: "M 0 62 Q 22 50 44 58 T 92 56 T 140 59 T 200 55 L 200 72 L 0 72 Z", class: "sky-ground" }));
+
+  wrapper.append(svg, makeElement("p", "sky-clock-label", `${day ? `Jour ${day} · ` : ""}${names[phase]}`));
+  elements.page.append(wrapper);
+
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    sun.style.transform = `rotate(${CLOCK_ROTATIONS[phase]}deg)`;
+    moon.classList.toggle("is-visible", isNight);
+  }));
 }
 
 function renderMenu(view) {
@@ -285,6 +442,10 @@ function renderMenu(view) {
     return;
   }
 
+  if (game.map) {
+    renderRegionMap();
+    return;
+  }
   elements.menuView.append(
     makeElement("h3", "", "Carte du parcours"),
     makeElement("p", "map-description", "Pages déjà découvertes. Les choix de l’aventure déterminent la suite du chemin.")
@@ -390,6 +551,7 @@ function applyEffects(effects) {
 
 // Effets appliqués à l'arrivée sur une page, éventuellement sous condition.
 function enterPage(pageId) {
+  recordPlace(pageId);
   for (const entry of game.pages[pageId]?.onEnter || []) {
     if (checkRequirement(entry.requires).allowed) applyEffects(entry.effects);
   }
@@ -423,6 +585,7 @@ function restartLoop(loop, target) {
     maxStats: state.maxStats,
     inventory: [...new Set([...(game.player.inventory || []), ...keptItems])],
     provisions: getCharacterRules().startingProvisions,
+    memoryPlaces: [...new Set([...(state.memoryPlaces || []), ...(state.trail || [])])],
     lastMessage: loop.message || null
   };
   enterPage(target);
@@ -879,6 +1042,7 @@ function render() {
   elements.setup.hidden = state.setupComplete;
   elements.reader.hidden = !state.setupComplete;
   elements.openMenu.hidden = !state.setupComplete;
+  elements.openMap.hidden = !state.setupComplete || !game.map;
   if (!state.setupComplete) return;
   const page = game.pages[state.pageId];
   if (!page) {
@@ -898,6 +1062,7 @@ function render() {
     };
     elements.page.append(makeElement("p", "page-category", categories[page.category] || page.category));
   }
+  renderClock();
   if (state.lastMessage) {
     elements.page.append(makeElement("p", "spell-result", state.lastMessage));
     state.lastMessage = null;
@@ -1003,6 +1168,10 @@ async function start() {
       renderMenu(activeMenuView);
       elements.menu.showModal();
     });
+    elements.openMap.addEventListener("click", () => {
+      renderMenu("map");
+      elements.menu.showModal();
+    });
     elements.closeMenu.addEventListener("click", () => elements.menu.close());
     elements.menu.addEventListener("click", event => {
       if (event.target === elements.menu) elements.menu.close();
@@ -1033,6 +1202,7 @@ async function start() {
     elements.setup.hidden = true;
     elements.reader.hidden = true;
     elements.openMenu.hidden = true;
+    elements.openMap.hidden = true;
     elements.appErrorMessage.textContent = error.message;
     elements.appError.hidden = false;
   }

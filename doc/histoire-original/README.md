@@ -36,6 +36,7 @@ Le prologue sera écrit à la fin, à partir du reste.
 
 ## Autres fichiers
 
+- [ROADMAP.md](ROADMAP.md) : où on en est et les prochaines étapes.
 - [chronologie.md](chronologie.md) : le déroulé jour par jour, et les creux à combler.
 - [carte-des-choix.md](carte-des-choix.md) : la carte des choix et des conséquences.
 - [univers.md](univers.md) : le pays, la capitale, Brennefort.

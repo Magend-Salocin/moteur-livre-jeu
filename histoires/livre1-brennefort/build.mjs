@@ -1082,6 +1082,109 @@ page("a8_02", {
   texts: [extra(eq("kw_anneaux_sens", 1), "Fennick vous rattrape au moment du départ. « L'un lie, l'autre délie. J'y ai repensé toute la nuit. Je crois que quelqu'un a déjà porté les deux. »")]
 });
 
+// ---------- Heure du jour ----------
+// heure : 0 aube, 1 matin, 2 midi, 3 après-midi, 4 soir, 5 nuit.
+initialStats.heure = 0;
+initialStats.jour = 1;
+
+const times = {
+  a1_01: [1, 0], a1_10: [null, 1],
+  a2_12: [null, 2], a2_20: [null, 2], a2_31: [null, 3], a2_33: [null, 3], a2_40: [null, 3],
+  a2_51: [null, 4], a2_60: [null, 4], a2_63: [null, 5],
+  a3_01: [2, 0], a3_02: [null, 1],
+  a4_h1: [null, 2], a4_h2: [null, 4], a4_inc: [null, 5], a4_inc_fin: [3, 0], a4_h3: [3, 2], a4_fin: [null, 3],
+  a5_01: [null, 4],
+  a7_01: [null, 5], a8_01: ["+1", 0]
+};
+for (const [id, [day, hour]] of Object.entries(times)) {
+  const effects = [set("heure", hour)];
+  if (day === "+1") effects.push(add("jour"));
+  else if (day !== null) effects.push(set("jour", day));
+  pages[id].onEnter = [always(...effects), ...(pages[id].onEnter || [])];
+}
+
+// Au village, l'heure suit les créneaux : matin, après-midi, nuit, à partir du jour 4.
+const villageClock = extraRequires => Array.from({ length: 12 }, (_, slot) => when(
+  [...extraRequires, eq("creneau", slot)],
+  set("jour", 4 + Math.floor(slot / 3)),
+  set("heure", [1, 3, 5][slot % 3])
+));
+for (const id of ["a6_intro", "a6_place", "a6_soin", "a6_vivres", "a6_palissade", "a6_reperage", "a6_pieges"]) {
+  pages[id].onEnter = [...(pages[id].onEnter || []), ...villageClock([])];
+}
+for (const person of people) {
+  pages[`a4_c_${person}`].onEnter.push(...villageClock([eq("phase", 6)]));
+}
+
+// ---------- Carte de la région ----------
+const places = {
+  grotte: ["La grotte", 160, 70, "montagne"],
+  sentier: ["Le sentier", 215, 118, "montagne"],
+  tour: ["La tour en ruine", 440, 62, "montagne"],
+  rocher: ["Le rocher fendu", 240, 165, "montagne"],
+  crete: ["La source", 100, 172, "montagne"],
+  ravin: ["Le ravin", 365, 150, "montagne"],
+  gue: ["Le gué", 400, 198, "montagne"],
+  borne: ["La route pavée", 300, 262, "plaine"],
+  poste: ["Le poste de garde", 350, 320, "plaine"],
+  marais: ["Les marais", 165, 300, "marais"],
+  puits: ["Le vieux puits", 60, 292, "marais"],
+  campement: ["Le campement", 110, 380, "marais"],
+  oree: ["L'orée", 318, 440, "foret"],
+  sentier_foret: ["Le sentier forestier", 300, 492, "foret"],
+  chenes: ["Sous les chênes", 425, 470, "foret"],
+  donjon: ["Le donjon", 515, 505, "foret"],
+  relais: ["Le relais", 290, 565, "foret"],
+  sapins: ["Le creux aux sapins", 165, 572, "foret"],
+  pierre: ["La Pierre-Levée", 240, 650, "vallee"],
+  halte1: ["Le ruisseau", 330, 668, "vallee"],
+  halte2: ["Le feu du soir", 405, 694, "vallee"],
+  halte3: ["La dernière halte", 455, 718, "vallee"],
+  brennefort: ["Brennefort", 520, 738, "vallee"]
+};
+
+const pagePlaces = {
+  grotte: ["a1_"], sentier: ["a2_01"], rocher: ["a2_02"], crete: ["a2_03"],
+  ravin: ["a2_04", "a2_06", "a2_07", "a2_08", "a2_09", "a2_11"], gue: ["a2_05"], tour: ["a2_10", "a2_12"],
+  borne: ["a2_20"], poste: ["a2_21", "a2_22", "a2_23", "a2_24", "a2_24d", "a2_25"], marais: ["a2_30"],
+  puits: ["a2_31", "a2_32"], campement: ["a2_33", "a2_34", "a2_35", "a2_36"], oree: ["a2_40"],
+  sentier_foret: ["a2_41", "a2_42", "a2_43"], chenes: ["a2_50"], donjon: ["a2_51", "a2_52", "a2_53", "a2_54", "a2_55", "a2_56"],
+  relais: ["a2_60", "a2_61"], sapins: ["a2_62"], pierre: ["a3_02", "a3_03", "a3_04", "a3_05", "a3_06", "a4_01"],
+  halte1: ["a4_h1"], halte2: ["a4_h2", "a4_inc", "a4_combat", "a4_inc_fin"], halte3: ["a4_h3", "a4_fin"],
+  brennefort: ["a5_01", "a5_02", "a5_03", "a6_", "a7_", "a8_"]
+};
+for (const id of Object.keys(pages)) {
+  const match = Object.entries(pagePlaces).find(([, prefixes]) => prefixes.some(prefix =>
+    prefix.endsWith("_") ? id.startsWith(prefix) : id === prefix || id.startsWith(`${prefix}b`) || id.startsWith(`${prefix}c`)));
+  if (match) pages[id].place = match[0];
+}
+
+const scatter = (type, points) => points.map(([x, y]) => [type, x, y]);
+const map = {
+  title: "Des montagnes à Brennefort",
+  width: 600,
+  height: 760,
+  regions: [
+    { id: "montagne", type: "montagne", name: "La montagne", label: [470, 140], points: "0,0 600,0 600,200 470,235 330,215 200,240 0,205",
+      decor: scatter("peak", [[60, 40], [270, 40], [340, 90], [520, 100], [80, 110], [580, 40], [380, 30], [140, 140], [520, 175]]) },
+    { id: "plaine", type: "plaine", name: "La plaine", label: [440, 380], points: "0,205 200,240 330,215 470,235 600,200 600,415 420,430 250,420 0,430",
+      decor: scatter("grass", [[250, 300], [450, 280], [520, 340], [270, 380], [560, 250], [410, 360]]) },
+    { id: "marais", type: "marais", name: "Les marais", label: [12, 402], points: "0,250 150,262 215,320 190,395 90,420 0,410",
+      decor: scatter("reed", [[30, 340], [150, 340], [60, 395], [190, 360], [110, 285]]) },
+    { id: "foret", type: "foret", name: "La forêt", label: [440, 590], points: "0,430 250,420 420,430 600,415 600,600 400,615 200,605 0,615",
+      decor: scatter("tree", [[40, 460], [90, 500], [200, 470], [380, 520], [470, 440], [560, 460], [580, 550], [60, 560], [220, 520], [360, 580], [470, 560], [120, 600]]) },
+    { id: "vallee", type: "vallee", name: "La vallée", label: [40, 720], points: "0,615 200,605 400,615 600,600 600,760 0,760",
+      decor: scatter("grass", [[80, 660], [160, 700], [330, 730], [560, 650], [470, 640]]) }
+  ],
+  roads: [
+    { region: "montagne", points: "160,70 215,118 240,165 300,215" },
+    { region: "plaine", points: "300,215 300,262 350,320 325,420" },
+    { region: "foret", points: "325,420 318,440 300,492 290,565 262,610" },
+    { region: "vallee", points: "262,610 240,650 330,668 405,694 455,718 520,738" }
+  ],
+  places: Object.fromEntries(Object.entries(places).map(([id, [name, x, y, region]]) => [id, { name, x, y, region }]))
+};
+
 // ---------- Scénario ----------
 const story = {
   id: "livre1-brennefort",
@@ -1089,6 +1192,8 @@ const story = {
   start: "a1_01",
   player: { name: "Aventurier", inventory: [], stats: initialStats },
   statLabels: { habilete: "Habileté", endurance: "Endurance", chance: "Chance", influence: "Influence", or: "Or" },
+  clock: { stat: "heure", dayStat: "jour" },
+  map,
   rules: {
     allowBack: false,
     character: {

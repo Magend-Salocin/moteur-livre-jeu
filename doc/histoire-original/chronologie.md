@@ -31,12 +31,14 @@ La colonne « Ce que le héros croit » est ce que le joueur vit au premier pass
 
 ## Les creux à combler
 
-| Acte | Ce qui manque |
-| --- | --- |
-| 2. La descente | Les lieux, les rencontres, le monstre du premier combat |
-| 3. La rencontre | Le lieu de la croisée. Ce qui convainc le convoi selon chaque aptitude |
-| 4. La route | L'incident de route. Ce que chaque personnage révèle en conversation |
-| 5. Brennefort | Qui paie la prime. Qui dirige le village. Les habitants. Comment arrive la nouvelle de la horde |
-| 7. Le siège | Le chef de la horde, et pourquoi elle attaque Brennefort |
-| 8. Le dénouement | Ce que deviennent les anneaux dans ce livre, et comment se fait le passage au livre 2 |
-| La boucle | Ce qui la provoque. Ce qui change exactement d'une boucle à l'autre (carnet, dialogues, choix débloqués) |
+Les actes 2 à 7 ont un premier jet dans le jeu, proposé par Claude seul pour les actes 3 à 8. Ces choix restent à valider (voir [ROADMAP.md](ROADMAP.md)).
+
+| Acte | Ce qui manque | Proposition actuelle (à valider) |
+| --- | --- | --- |
+| 2. La route | Rien, texte écrit ensemble | |
+| 3. La rencontre | Validation | Carrefour de la Pierre-Levée, un argument par aptitude |
+| 4. La route | Validation | Attaque d'éclaireurs gobelins la nuit, un apport par personnage |
+| 5. Brennefort | Les habitants | Le greffier paie la prime, la bourgmestre Hesta Morvan, un cavalier annonce la horde |
+| 7. Le siège | Pourquoi la horde vise Brennefort | Le Chef au Masque de Fer, qui vient toujours lui-même à la porte |
+| 8. Le dénouement | Les anneaux, le passage au livre 2 | Le convoi repart, « Ne les quitte pas » dans le carnet |
+| La boucle | Ce qui la provoque | Ce qui change est écrit : carnet, déjà-vu, délégations, personnages connus |

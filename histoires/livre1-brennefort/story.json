@@ -86,7 +86,9 @@
       "lien_tobbin": 0,
       "mem_lien_tobbin": 0,
       "influence": 6,
-      "or": 3
+      "or": 3,
+      "heure": 0,
+      "jour": 1
     }
   },
   "statLabels": {
@@ -95,6 +97,420 @@
     "chance": "Chance",
     "influence": "Influence",
     "or": "Or"
+  },
+  "clock": {
+    "stat": "heure",
+    "dayStat": "jour"
+  },
+  "map": {
+    "title": "Des montagnes à Brennefort",
+    "width": 600,
+    "height": 760,
+    "regions": [
+      {
+        "id": "montagne",
+        "type": "montagne",
+        "name": "La montagne",
+        "label": [
+          470,
+          140
+        ],
+        "points": "0,0 600,0 600,200 470,235 330,215 200,240 0,205",
+        "decor": [
+          [
+            "peak",
+            60,
+            40
+          ],
+          [
+            "peak",
+            270,
+            40
+          ],
+          [
+            "peak",
+            340,
+            90
+          ],
+          [
+            "peak",
+            520,
+            100
+          ],
+          [
+            "peak",
+            80,
+            110
+          ],
+          [
+            "peak",
+            580,
+            40
+          ],
+          [
+            "peak",
+            380,
+            30
+          ],
+          [
+            "peak",
+            140,
+            140
+          ],
+          [
+            "peak",
+            520,
+            175
+          ]
+        ]
+      },
+      {
+        "id": "plaine",
+        "type": "plaine",
+        "name": "La plaine",
+        "label": [
+          440,
+          380
+        ],
+        "points": "0,205 200,240 330,215 470,235 600,200 600,415 420,430 250,420 0,430",
+        "decor": [
+          [
+            "grass",
+            250,
+            300
+          ],
+          [
+            "grass",
+            450,
+            280
+          ],
+          [
+            "grass",
+            520,
+            340
+          ],
+          [
+            "grass",
+            270,
+            380
+          ],
+          [
+            "grass",
+            560,
+            250
+          ],
+          [
+            "grass",
+            410,
+            360
+          ]
+        ]
+      },
+      {
+        "id": "marais",
+        "type": "marais",
+        "name": "Les marais",
+        "label": [
+          12,
+          402
+        ],
+        "points": "0,250 150,262 215,320 190,395 90,420 0,410",
+        "decor": [
+          [
+            "reed",
+            30,
+            340
+          ],
+          [
+            "reed",
+            150,
+            340
+          ],
+          [
+            "reed",
+            60,
+            395
+          ],
+          [
+            "reed",
+            190,
+            360
+          ],
+          [
+            "reed",
+            110,
+            285
+          ]
+        ]
+      },
+      {
+        "id": "foret",
+        "type": "foret",
+        "name": "La forêt",
+        "label": [
+          440,
+          590
+        ],
+        "points": "0,430 250,420 420,430 600,415 600,600 400,615 200,605 0,615",
+        "decor": [
+          [
+            "tree",
+            40,
+            460
+          ],
+          [
+            "tree",
+            90,
+            500
+          ],
+          [
+            "tree",
+            200,
+            470
+          ],
+          [
+            "tree",
+            380,
+            520
+          ],
+          [
+            "tree",
+            470,
+            440
+          ],
+          [
+            "tree",
+            560,
+            460
+          ],
+          [
+            "tree",
+            580,
+            550
+          ],
+          [
+            "tree",
+            60,
+            560
+          ],
+          [
+            "tree",
+            220,
+            520
+          ],
+          [
+            "tree",
+            360,
+            580
+          ],
+          [
+            "tree",
+            470,
+            560
+          ],
+          [
+            "tree",
+            120,
+            600
+          ]
+        ]
+      },
+      {
+        "id": "vallee",
+        "type": "vallee",
+        "name": "La vallée",
+        "label": [
+          40,
+          720
+        ],
+        "points": "0,615 200,605 400,615 600,600 600,760 0,760",
+        "decor": [
+          [
+            "grass",
+            80,
+            660
+          ],
+          [
+            "grass",
+            160,
+            700
+          ],
+          [
+            "grass",
+            330,
+            730
+          ],
+          [
+            "grass",
+            560,
+            650
+          ],
+          [
+            "grass",
+            470,
+            640
+          ]
+        ]
+      }
+    ],
+    "roads": [
+      {
+        "region": "montagne",
+        "points": "160,70 215,118 240,165 300,215"
+      },
+      {
+        "region": "plaine",
+        "points": "300,215 300,262 350,320 325,420"
+      },
+      {
+        "region": "foret",
+        "points": "325,420 318,440 300,492 290,565 262,610"
+      },
+      {
+        "region": "vallee",
+        "points": "262,610 240,650 330,668 405,694 455,718 520,738"
+      }
+    ],
+    "places": {
+      "grotte": {
+        "name": "La grotte",
+        "x": 160,
+        "y": 70,
+        "region": "montagne"
+      },
+      "sentier": {
+        "name": "Le sentier",
+        "x": 215,
+        "y": 118,
+        "region": "montagne"
+      },
+      "tour": {
+        "name": "La tour en ruine",
+        "x": 440,
+        "y": 62,
+        "region": "montagne"
+      },
+      "rocher": {
+        "name": "Le rocher fendu",
+        "x": 240,
+        "y": 165,
+        "region": "montagne"
+      },
+      "crete": {
+        "name": "La source",
+        "x": 100,
+        "y": 172,
+        "region": "montagne"
+      },
+      "ravin": {
+        "name": "Le ravin",
+        "x": 365,
+        "y": 150,
+        "region": "montagne"
+      },
+      "gue": {
+        "name": "Le gué",
+        "x": 400,
+        "y": 198,
+        "region": "montagne"
+      },
+      "borne": {
+        "name": "La route pavée",
+        "x": 300,
+        "y": 262,
+        "region": "plaine"
+      },
+      "poste": {
+        "name": "Le poste de garde",
+        "x": 350,
+        "y": 320,
+        "region": "plaine"
+      },
+      "marais": {
+        "name": "Les marais",
+        "x": 165,
+        "y": 300,
+        "region": "marais"
+      },
+      "puits": {
+        "name": "Le vieux puits",
+        "x": 60,
+        "y": 292,
+        "region": "marais"
+      },
+      "campement": {
+        "name": "Le campement",
+        "x": 110,
+        "y": 380,
+        "region": "marais"
+      },
+      "oree": {
+        "name": "L'orée",
+        "x": 318,
+        "y": 440,
+        "region": "foret"
+      },
+      "sentier_foret": {
+        "name": "Le sentier forestier",
+        "x": 300,
+        "y": 492,
+        "region": "foret"
+      },
+      "chenes": {
+        "name": "Sous les chênes",
+        "x": 425,
+        "y": 470,
+        "region": "foret"
+      },
+      "donjon": {
+        "name": "Le donjon",
+        "x": 515,
+        "y": 505,
+        "region": "foret"
+      },
+      "relais": {
+        "name": "Le relais",
+        "x": 290,
+        "y": 565,
+        "region": "foret"
+      },
+      "sapins": {
+        "name": "Le creux aux sapins",
+        "x": 165,
+        "y": 572,
+        "region": "foret"
+      },
+      "pierre": {
+        "name": "La Pierre-Levée",
+        "x": 240,
+        "y": 650,
+        "region": "vallee"
+      },
+      "halte1": {
+        "name": "Le ruisseau",
+        "x": 330,
+        "y": 668,
+        "region": "vallee"
+      },
+      "halte2": {
+        "name": "Le feu du soir",
+        "x": 405,
+        "y": 694,
+        "region": "vallee"
+      },
+      "halte3": {
+        "name": "La dernière halte",
+        "x": 455,
+        "y": 718,
+        "region": "vallee"
+      },
+      "brennefort": {
+        "name": "Brennefort",
+        "x": 520,
+        "y": 738,
+        "region": "vallee"
+      }
+    }
   },
   "rules": {
     "allowBack": false,
@@ -161,6 +577,22 @@
       "category": "exploration",
       "onEnter": [
         {
+          "effects": [
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 0
+            },
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 1
+            }
+          ]
+        },
+        {
           "requires": {
             "stat": "boucles",
             "operator": "eq",
@@ -211,7 +643,8 @@
           "label": "Examiner la grotte",
           "target": "a1_05"
         }
-      ]
+      ],
+      "place": "grotte"
     },
     "a1_02": {
       "title": "Le sac",
@@ -242,7 +675,8 @@
           "label": "Trier l'équipement",
           "target": "a1_06"
         }
-      ]
+      ],
+      "place": "grotte"
     },
     "a1_03": {
       "title": "Le carnet",
@@ -306,7 +740,8 @@
           "label": "Ranger le carnet et trier l'équipement",
           "target": "a1_06"
         }
-      ]
+      ],
+      "place": "grotte"
     },
     "a1_04": {
       "title": "L'épée",
@@ -331,7 +766,8 @@
             "value": 0
           }
         }
-      ]
+      ],
+      "place": "grotte"
     },
     "a1_05": {
       "title": "La grotte",
@@ -346,7 +782,8 @@
           "label": "Fouiller d'abord votre sac",
           "target": "a1_02"
         }
-      ]
+      ],
+      "place": "grotte"
     },
     "a1_06": {
       "title": "Trier l'équipement",
@@ -500,7 +937,8 @@
             "value": 5
           }
         }
-      ]
+      ],
+      "place": "grotte"
     },
     "a1_apt_cartographe": {
       "title": "Aptitude : Cartographe",
@@ -543,7 +981,8 @@
             "value": 0
           }
         }
-      ]
+      ],
+      "place": "grotte"
     },
     "a1_apt_batisseur": {
       "title": "Aptitude : Bâtisseur",
@@ -586,7 +1025,8 @@
             "value": 0
           }
         }
-      ]
+      ],
+      "place": "grotte"
     },
     "a1_apt_guerisseur": {
       "title": "Aptitude : Guérisseur",
@@ -629,7 +1069,8 @@
             "value": 0
           }
         }
-      ]
+      ],
+      "place": "grotte"
     },
     "a1_apt_pisteur": {
       "title": "Aptitude : Pisteur",
@@ -672,7 +1113,8 @@
             "value": 0
           }
         }
-      ]
+      ],
+      "place": "grotte"
     },
     "a1_apt_emissaire": {
       "title": "Aptitude : Émissaire",
@@ -721,7 +1163,8 @@
             "value": 0
           }
         }
-      ]
+      ],
+      "place": "grotte"
     },
     "a1_07": {
       "title": "L'inscription",
@@ -762,7 +1205,8 @@
             "value": 0
           }
         }
-      ]
+      ],
+      "place": "grotte"
     },
     "a1_09": {
       "title": "Ce que vous laissez",
@@ -869,7 +1313,8 @@
             "value": 0
           }
         }
-      ]
+      ],
+      "place": "grotte"
     },
     "a1_10": {
       "title": "La lumière",
@@ -880,7 +1325,20 @@
           "label": "Acte 2 : descendre vers la route",
           "target": "a2_01"
         }
-      ]
+      ],
+      "onEnter": [
+        {
+          "effects": [
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 1
+            }
+          ]
+        }
+      ],
+      "place": "grotte"
     },
     "a2_01": {
       "title": "Acte 2 · Le matin, la descente",
@@ -905,7 +1363,8 @@
           "label": "Faire le détour par la tour en ruine",
           "target": "a2_10"
         }
-      ]
+      ],
+      "place": "sentier"
     },
     "a2_02": {
       "title": "Le rocher fendu",
@@ -929,7 +1388,8 @@
             "value": 1
           }
         }
-      ]
+      ],
+      "place": "rocher"
     },
     "a2_03": {
       "title": "La source",
@@ -952,7 +1412,8 @@
           "label": "Descendre vers la plaine",
           "target": "a2_20"
         }
-      ]
+      ],
+      "place": "crete"
     },
     "a2_04": {
       "title": "Le ravin",
@@ -977,7 +1438,8 @@
             "value": 0
           }
         }
-      ]
+      ],
+      "place": "ravin"
     },
     "a2_05": {
       "title": "Le gué",
@@ -988,7 +1450,8 @@
           "label": "Descendre vers la plaine",
           "target": "a2_20"
         }
-      ]
+      ],
+      "place": "gue"
     },
     "a2_06": {
       "title": "Les traces",
@@ -1003,7 +1466,8 @@
           "label": "L'attaquer pendant son sommeil",
           "target": "a2_08"
         }
-      ]
+      ],
+      "place": "ravin"
     },
     "a2_07": {
       "title": "Le loup-ronce",
@@ -1016,7 +1480,8 @@
         "endurance": 8,
         "win": "a2_09",
         "lose": "mort"
-      }
+      },
+      "place": "ravin"
     },
     "a2_08": {
       "title": "La tanière",
@@ -1029,7 +1494,8 @@
         "endurance": 3,
         "win": "a2_09",
         "lose": "mort"
-      }
+      },
+      "place": "ravin"
     },
     "a2_09": {
       "title": "Le trophée",
@@ -1051,7 +1517,8 @@
           "label": "Descendre vers la plaine",
           "target": "a2_20"
         }
-      ]
+      ],
+      "place": "ravin"
     },
     "a2_10": {
       "title": "La tour en ruine",
@@ -1084,7 +1551,8 @@
           "label": "Redescendre vers la plaine",
           "target": "a2_20"
         }
-      ]
+      ],
+      "place": "tour"
     },
     "a2_11": {
       "title": "Le sommeil de la bête",
@@ -1095,12 +1563,23 @@
           "label": "Descendre vers la plaine",
           "target": "a2_20"
         }
-      ]
+      ],
+      "place": "ravin"
     },
     "a2_12": {
       "title": "L'éboulement",
       "category": "exploration",
       "onEnter": [
+        {
+          "effects": [
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 2
+            }
+          ]
+        },
         {
           "requires": {
             "stat": "apt_batisseur",
@@ -1162,7 +1641,8 @@
           "label": "Redescendre vers la plaine",
           "target": "a2_20"
         }
-      ]
+      ],
+      "place": "tour"
     },
     "a2_20": {
       "title": "Midi, la plaine",
@@ -1187,7 +1667,20 @@
           "label": "Faire le détour par les marais",
           "target": "a2_30"
         }
-      ]
+      ],
+      "onEnter": [
+        {
+          "effects": [
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 2
+            }
+          ]
+        }
+      ],
+      "place": "borne"
     },
     "a2_21": {
       "title": "Le poste de garde",
@@ -1257,7 +1750,8 @@
           "label": "Le saluer et passer",
           "target": "a2_23"
         }
-      ]
+      ],
+      "place": "poste"
     },
     "a2_22": {
       "title": "Le sergent",
@@ -1276,7 +1770,8 @@
           "label": "Ne pas insister",
           "target": "a2_23"
         }
-      ]
+      ],
+      "place": "poste"
     },
     "a2_24": {
       "title": "Le repli",
@@ -1299,7 +1794,8 @@
           "label": "Continuer",
           "target": "a2_23"
         }
-      ]
+      ],
+      "place": "poste"
     },
     "a2_24b": {
       "title": "Le feu dans les marais",
@@ -1328,7 +1824,8 @@
           "label": "Continuer",
           "target": "a2_23"
         }
-      ]
+      ],
+      "place": "poste"
     },
     "a2_24c": {
       "title": "Un refus",
@@ -1339,7 +1836,8 @@
           "label": "Continuer",
           "target": "a2_23"
         }
-      ]
+      ],
+      "place": "poste"
     },
     "a2_24d": {
       "title": "Les hommes du sergent",
@@ -1362,7 +1860,8 @@
           "label": "Continuer",
           "target": "a2_23"
         }
-      ]
+      ],
+      "place": "poste"
     },
     "a2_23": {
       "title": "Le colporteur",
@@ -1459,7 +1958,8 @@
           "label": "Reprendre la route",
           "target": "a2_40"
         }
-      ]
+      ],
+      "place": "poste"
     },
     "a2_25": {
       "title": "La fièvre",
@@ -1488,7 +1988,8 @@
           "label": "Reprendre la route",
           "target": "a2_40"
         }
-      ]
+      ],
+      "place": "poste"
     },
     "a2_30": {
       "title": "Les marais",
@@ -1503,12 +2004,23 @@
           "label": "Aller vers le campement",
           "target": "a2_33"
         }
-      ]
+      ],
+      "place": "marais"
     },
     "a2_31": {
       "title": "Le puits",
       "category": "exploration",
       "onEnter": [
+        {
+          "effects": [
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 3
+            }
+          ]
+        },
         {
           "effects": [
             {
@@ -1553,7 +2065,8 @@
           "label": "Retourner vers la route",
           "target": "a2_40"
         }
-      ]
+      ],
+      "place": "puits"
     },
     "a2_32": {
       "title": "Les morsures",
@@ -1564,7 +2077,8 @@
           "label": "Retourner vers la route",
           "target": "a2_40"
         }
-      ]
+      ],
+      "place": "puits"
     },
     "a2_33": {
       "title": "Le campement",
@@ -1584,7 +2098,20 @@
             "value": 1
           }
         }
-      ]
+      ],
+      "onEnter": [
+        {
+          "effects": [
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 3
+            }
+          ]
+        }
+      ],
+      "place": "campement"
     },
     "a2_34": {
       "title": "Les gobelins",
@@ -1597,7 +2124,8 @@
         "endurance": 9,
         "win": "a2_36",
         "lose": "mort"
-      }
+      },
+      "place": "campement"
     },
     "a2_35": {
       "title": "Dans la vase",
@@ -1608,7 +2136,8 @@
           "label": "Continuer",
           "target": "a2_36"
         }
-      ]
+      ],
+      "place": "campement"
     },
     "a2_36": {
       "title": "Isolde",
@@ -1649,7 +2178,8 @@
           "label": "Retourner vers la route",
           "target": "a2_40"
         }
-      ]
+      ],
+      "place": "campement"
     },
     "a2_40": {
       "title": "L'après-midi, la forêt",
@@ -1664,7 +2194,20 @@
           "label": "Faire le détour par le donjon",
           "target": "a2_50"
         }
-      ]
+      ],
+      "onEnter": [
+        {
+          "effects": [
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 3
+            }
+          ]
+        }
+      ],
+      "place": "oree"
     },
     "a2_41": {
       "title": "L'éclaireuse",
@@ -1705,7 +2248,8 @@
             }
           ]
         }
-      ]
+      ],
+      "place": "sentier_foret"
     },
     "a2_42": {
       "title": "Une jambe de dette",
@@ -1728,7 +2272,8 @@
           "label": "Reprendre le sentier",
           "target": "a2_60"
         }
-      ]
+      ],
+      "place": "sentier_foret"
     },
     "a2_43": {
       "title": "Rester en arrière",
@@ -1747,7 +2292,8 @@
           "label": "La laisser se reposer",
           "target": "a2_60"
         }
-      ]
+      ],
+      "place": "sentier_foret"
     },
     "a2_43b": {
       "title": "La mission de Nyra",
@@ -1770,7 +2316,8 @@
           "label": "Reprendre le sentier",
           "target": "a2_60"
         }
-      ]
+      ],
+      "place": "sentier_foret"
     },
     "a2_43c": {
       "title": "Chacun son chemin",
@@ -1781,7 +2328,8 @@
           "label": "Reprendre le sentier",
           "target": "a2_60"
         }
-      ]
+      ],
+      "place": "sentier_foret"
     },
     "a2_50": {
       "title": "Sous les chênes",
@@ -1809,7 +2357,8 @@
             "value": 0
           }
         }
-      ]
+      ],
+      "place": "chenes"
     },
     "a2_50b": {
       "title": "Perdu",
@@ -1832,12 +2381,23 @@
           "label": "Entrer",
           "target": "a2_51"
         }
-      ]
+      ],
+      "place": "chenes"
     },
     "a2_51": {
       "title": "Le donjon",
       "category": "exploration",
       "onEnter": [
+        {
+          "effects": [
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 4
+            }
+          ]
+        },
         {
           "effects": [
             {
@@ -1865,7 +2425,8 @@
           "label": "Vous retourner",
           "target": "a2_52"
         }
-      ]
+      ],
+      "place": "donjon"
     },
     "a2_52": {
       "title": "Kesk",
@@ -1890,7 +2451,8 @@
           "label": "L'écouter",
           "target": "a2_54"
         }
-      ]
+      ],
+      "place": "donjon"
     },
     "a2_53": {
       "title": "Un goût amer",
@@ -1901,7 +2463,8 @@
           "label": "Retourner vers le sentier",
           "target": "a2_60"
         }
-      ]
+      ],
+      "place": "donjon"
     },
     "a2_54": {
       "title": "Ce que sait Kesk",
@@ -1938,7 +2501,8 @@
           "label": "Le laisser partir",
           "target": "a2_60"
         }
-      ]
+      ],
+      "place": "donjon"
     },
     "a2_55": {
       "title": "Un compagnon inattendu",
@@ -1961,7 +2525,8 @@
           "label": "Retourner vers le sentier",
           "target": "a2_60"
         }
-      ]
+      ],
+      "place": "donjon"
     },
     "a2_56": {
       "title": "La fuite",
@@ -1972,7 +2537,8 @@
           "label": "Retourner vers le sentier",
           "target": "a2_60"
         }
-      ]
+      ],
+      "place": "donjon"
     },
     "a2_60": {
       "title": "Le soir",
@@ -2000,7 +2566,20 @@
           "label": "Camper sous les sapins",
           "target": "a2_62"
         }
-      ]
+      ],
+      "onEnter": [
+        {
+          "effects": [
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 4
+            }
+          ]
+        }
+      ],
+      "place": "relais"
     },
     "a2_61": {
       "title": "Le relais",
@@ -2041,7 +2620,8 @@
           "label": "Dormir",
           "target": "a2_63"
         }
-      ]
+      ],
+      "place": "relais"
     },
     "a2_62": {
       "title": "Le camp",
@@ -2136,7 +2716,8 @@
           "label": "Dormir",
           "target": "a2_63"
         }
-      ]
+      ],
+      "place": "sapins"
     },
     "a2_63": {
       "title": "Le rêve",
@@ -2146,6 +2727,18 @@
         {
           "label": "Acte 3 : le matin",
           "target": "a3_01"
+        }
+      ],
+      "onEnter": [
+        {
+          "effects": [
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 5
+            }
+          ]
         }
       ]
     },
@@ -2157,6 +2750,24 @@
         {
           "label": "Rejoindre la route",
           "target": "a3_02"
+        }
+      ],
+      "onEnter": [
+        {
+          "effects": [
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 0
+            },
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 2
+            }
+          ]
         }
       ]
     },
@@ -2324,7 +2935,20 @@
             }
           ]
         }
-      ]
+      ],
+      "onEnter": [
+        {
+          "effects": [
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 1
+            }
+          ]
+        }
+      ],
+      "place": "pierre"
     },
     "a3_03": {
       "title": "La commandante",
@@ -2407,7 +3031,8 @@
             "value": 0
           }
         }
-      ]
+      ],
+      "place": "pierre"
     },
     "a3_04": {
       "title": "L'hésitation",
@@ -2432,7 +3057,8 @@
             "value": 0
           }
         }
-      ]
+      ],
+      "place": "pierre"
     },
     "a3_05": {
       "title": "Le gobelin",
@@ -2471,7 +3097,8 @@
             }
           ]
         }
-      ]
+      ],
+      "place": "pierre"
     },
     "a3_05b": {
       "title": "Kesk s'enfuit",
@@ -2494,7 +3121,8 @@
           "label": "Continuer",
           "target": "a3_06"
         }
-      ]
+      ],
+      "place": "pierre"
     },
     "a3_06": {
       "title": "La Bannière d'Ondaran",
@@ -2531,7 +3159,8 @@
           "label": "Acte 4 : la route avec le convoi",
           "target": "a4_01"
         }
-      ]
+      ],
+      "place": "pierre"
     },
     "a4_01": {
       "title": "Acte 4 · En marche",
@@ -2699,7 +3328,8 @@
           "label": "Marcher jusqu'à la première halte",
           "target": "a4_h1"
         }
-      ]
+      ],
+      "place": "pierre"
     },
     "a4_h1": {
       "title": "Première halte",
@@ -2871,7 +3501,20 @@
             }
           ]
         }
-      ]
+      ],
+      "onEnter": [
+        {
+          "effects": [
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 2
+            }
+          ]
+        }
+      ],
+      "place": "halte1"
     },
     "a4_h2": {
       "title": "Le feu du soir",
@@ -3043,7 +3686,20 @@
             }
           ]
         }
-      ]
+      ],
+      "onEnter": [
+        {
+          "effects": [
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 4
+            }
+          ]
+        }
+      ],
+      "place": "halte2"
     },
     "a4_h3": {
       "title": "Dernière halte",
@@ -3215,7 +3871,26 @@
             }
           ]
         }
-      ]
+      ],
+      "onEnter": [
+        {
+          "effects": [
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 2
+            },
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 3
+            }
+          ]
+        }
+      ],
+      "place": "halte3"
     },
     "a4_c_aelith": {
       "title": "La commandante",
@@ -3246,6 +3921,342 @@
               "key": "kw_secret_indice",
               "operation": "set",
               "value": 1
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "phase",
+              "operator": "eq",
+              "value": 6
+            },
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 0
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 4
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "phase",
+              "operator": "eq",
+              "value": 6
+            },
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 1
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 4
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "phase",
+              "operator": "eq",
+              "value": 6
+            },
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 2
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 4
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 5
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "phase",
+              "operator": "eq",
+              "value": 6
+            },
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 3
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 5
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "phase",
+              "operator": "eq",
+              "value": 6
+            },
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 4
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 5
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "phase",
+              "operator": "eq",
+              "value": 6
+            },
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 5
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 5
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 5
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "phase",
+              "operator": "eq",
+              "value": 6
+            },
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 6
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 6
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "phase",
+              "operator": "eq",
+              "value": 6
+            },
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 7
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 6
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "phase",
+              "operator": "eq",
+              "value": 6
+            },
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 8
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 6
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 5
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "phase",
+              "operator": "eq",
+              "value": 6
+            },
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 9
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 7
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "phase",
+              "operator": "eq",
+              "value": 6
+            },
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 10
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 7
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "phase",
+              "operator": "eq",
+              "value": 6
+            },
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 11
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 7
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 5
             }
           ]
         }
@@ -3335,6 +4346,342 @@
               "key": "lecon_pieges",
               "operation": "set",
               "value": 1
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "phase",
+              "operator": "eq",
+              "value": 6
+            },
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 0
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 4
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "phase",
+              "operator": "eq",
+              "value": 6
+            },
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 1
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 4
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "phase",
+              "operator": "eq",
+              "value": 6
+            },
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 2
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 4
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 5
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "phase",
+              "operator": "eq",
+              "value": 6
+            },
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 3
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 5
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "phase",
+              "operator": "eq",
+              "value": 6
+            },
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 4
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 5
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "phase",
+              "operator": "eq",
+              "value": 6
+            },
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 5
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 5
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 5
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "phase",
+              "operator": "eq",
+              "value": 6
+            },
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 6
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 6
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "phase",
+              "operator": "eq",
+              "value": 6
+            },
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 7
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 6
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "phase",
+              "operator": "eq",
+              "value": 6
+            },
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 8
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 6
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 5
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "phase",
+              "operator": "eq",
+              "value": 6
+            },
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 9
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 7
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "phase",
+              "operator": "eq",
+              "value": 6
+            },
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 10
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 7
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "phase",
+              "operator": "eq",
+              "value": 6
+            },
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 11
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 7
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 5
             }
           ]
         }
@@ -3432,6 +4779,342 @@
               "value": 1
             }
           ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "phase",
+              "operator": "eq",
+              "value": 6
+            },
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 0
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 4
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "phase",
+              "operator": "eq",
+              "value": 6
+            },
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 1
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 4
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "phase",
+              "operator": "eq",
+              "value": 6
+            },
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 2
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 4
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 5
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "phase",
+              "operator": "eq",
+              "value": 6
+            },
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 3
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 5
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "phase",
+              "operator": "eq",
+              "value": 6
+            },
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 4
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 5
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "phase",
+              "operator": "eq",
+              "value": 6
+            },
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 5
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 5
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 5
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "phase",
+              "operator": "eq",
+              "value": 6
+            },
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 6
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 6
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "phase",
+              "operator": "eq",
+              "value": 6
+            },
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 7
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 6
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "phase",
+              "operator": "eq",
+              "value": 6
+            },
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 8
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 6
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 5
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "phase",
+              "operator": "eq",
+              "value": 6
+            },
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 9
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 7
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "phase",
+              "operator": "eq",
+              "value": 6
+            },
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 10
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 7
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "phase",
+              "operator": "eq",
+              "value": 6
+            },
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 11
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 7
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 5
+            }
+          ]
         }
       ],
       "text": "Le demi-orque parle peu. « La horde frappe toujours le côté le plus faible. Dans un village, c'est la vieille palissade. Souvent à l'ouest, côté soleil couchant, pour avoir la lumière dans le dos. »",
@@ -3513,6 +5196,342 @@
               "key": "mem_lien_kaira",
               "operation": "set",
               "value": 1
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "phase",
+              "operator": "eq",
+              "value": 6
+            },
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 0
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 4
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "phase",
+              "operator": "eq",
+              "value": 6
+            },
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 1
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 4
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "phase",
+              "operator": "eq",
+              "value": 6
+            },
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 2
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 4
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 5
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "phase",
+              "operator": "eq",
+              "value": 6
+            },
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 3
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 5
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "phase",
+              "operator": "eq",
+              "value": 6
+            },
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 4
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 5
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "phase",
+              "operator": "eq",
+              "value": 6
+            },
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 5
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 5
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 5
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "phase",
+              "operator": "eq",
+              "value": 6
+            },
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 6
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 6
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "phase",
+              "operator": "eq",
+              "value": 6
+            },
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 7
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 6
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "phase",
+              "operator": "eq",
+              "value": 6
+            },
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 8
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 6
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 5
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "phase",
+              "operator": "eq",
+              "value": 6
+            },
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 9
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 7
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "phase",
+              "operator": "eq",
+              "value": 6
+            },
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 10
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 7
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "phase",
+              "operator": "eq",
+              "value": 6
+            },
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 11
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 7
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 5
             }
           ]
         }
@@ -3598,6 +5617,342 @@
               "value": 1
             }
           ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "phase",
+              "operator": "eq",
+              "value": 6
+            },
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 0
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 4
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "phase",
+              "operator": "eq",
+              "value": 6
+            },
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 1
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 4
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "phase",
+              "operator": "eq",
+              "value": 6
+            },
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 2
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 4
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 5
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "phase",
+              "operator": "eq",
+              "value": 6
+            },
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 3
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 5
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "phase",
+              "operator": "eq",
+              "value": 6
+            },
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 4
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 5
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "phase",
+              "operator": "eq",
+              "value": 6
+            },
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 5
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 5
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 5
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "phase",
+              "operator": "eq",
+              "value": 6
+            },
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 6
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 6
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "phase",
+              "operator": "eq",
+              "value": 6
+            },
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 7
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 6
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "phase",
+              "operator": "eq",
+              "value": 6
+            },
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 8
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 6
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 5
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "phase",
+              "operator": "eq",
+              "value": 6
+            },
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 9
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 7
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "phase",
+              "operator": "eq",
+              "value": 6
+            },
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 10
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 7
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "phase",
+              "operator": "eq",
+              "value": 6
+            },
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 11
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 7
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 5
+            }
+          ]
         }
       ],
       "text": "Le cavalier vous raconte trois histoires dont deux sont fausses. Puis il propose de galoper en avant prévenir Brennefort. « Ils auront un jour de plus pour réparer leur palissade. »",
@@ -3681,6 +6036,342 @@
               "value": 1
             }
           ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "phase",
+              "operator": "eq",
+              "value": 6
+            },
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 0
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 4
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "phase",
+              "operator": "eq",
+              "value": 6
+            },
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 1
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 4
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "phase",
+              "operator": "eq",
+              "value": 6
+            },
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 2
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 4
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 5
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "phase",
+              "operator": "eq",
+              "value": 6
+            },
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 3
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 5
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "phase",
+              "operator": "eq",
+              "value": 6
+            },
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 4
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 5
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "phase",
+              "operator": "eq",
+              "value": 6
+            },
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 5
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 5
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 5
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "phase",
+              "operator": "eq",
+              "value": 6
+            },
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 6
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 6
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "phase",
+              "operator": "eq",
+              "value": 6
+            },
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 7
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 6
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "phase",
+              "operator": "eq",
+              "value": 6
+            },
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 8
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 6
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 5
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "phase",
+              "operator": "eq",
+              "value": 6
+            },
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 9
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 7
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "phase",
+              "operator": "eq",
+              "value": 6
+            },
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 10
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 7
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "phase",
+              "operator": "eq",
+              "value": 6
+            },
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 11
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 7
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 5
+            }
+          ]
         }
       ],
       "text": "L'archer elfe vous montre les traces de la horde sur la route : des empreintes lourdes, des ornières de chariots. « Ils sont nombreux, et pas pressés. Ça veut dire qu'ils sont sûrs d'eux. » Il vous apprend à lire la distance dans les fumées.",
@@ -3762,6 +6453,342 @@
               "key": "mem_lien_maelwen",
               "operation": "set",
               "value": 1
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "phase",
+              "operator": "eq",
+              "value": 6
+            },
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 0
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 4
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "phase",
+              "operator": "eq",
+              "value": 6
+            },
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 1
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 4
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "phase",
+              "operator": "eq",
+              "value": 6
+            },
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 2
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 4
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 5
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "phase",
+              "operator": "eq",
+              "value": 6
+            },
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 3
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 5
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "phase",
+              "operator": "eq",
+              "value": 6
+            },
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 4
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 5
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "phase",
+              "operator": "eq",
+              "value": 6
+            },
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 5
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 5
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 5
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "phase",
+              "operator": "eq",
+              "value": 6
+            },
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 6
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 6
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "phase",
+              "operator": "eq",
+              "value": 6
+            },
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 7
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 6
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "phase",
+              "operator": "eq",
+              "value": 6
+            },
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 8
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 6
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 5
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "phase",
+              "operator": "eq",
+              "value": 6
+            },
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 9
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 7
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "phase",
+              "operator": "eq",
+              "value": 6
+            },
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 10
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 7
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "phase",
+              "operator": "eq",
+              "value": 6
+            },
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 11
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 7
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 5
             }
           ]
         }
@@ -3878,6 +6905,342 @@
               "value": 1
             }
           ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "phase",
+              "operator": "eq",
+              "value": 6
+            },
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 0
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 4
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "phase",
+              "operator": "eq",
+              "value": 6
+            },
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 1
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 4
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "phase",
+              "operator": "eq",
+              "value": 6
+            },
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 2
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 4
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 5
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "phase",
+              "operator": "eq",
+              "value": 6
+            },
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 3
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 5
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "phase",
+              "operator": "eq",
+              "value": 6
+            },
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 4
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 5
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "phase",
+              "operator": "eq",
+              "value": 6
+            },
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 5
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 5
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 5
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "phase",
+              "operator": "eq",
+              "value": 6
+            },
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 6
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 6
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "phase",
+              "operator": "eq",
+              "value": 6
+            },
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 7
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 6
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "phase",
+              "operator": "eq",
+              "value": 6
+            },
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 8
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 6
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 5
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "phase",
+              "operator": "eq",
+              "value": 6
+            },
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 9
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 7
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "phase",
+              "operator": "eq",
+              "value": 6
+            },
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 10
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 7
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "phase",
+              "operator": "eq",
+              "value": 6
+            },
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 11
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 7
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 5
+            }
+          ]
         }
       ],
       "text": "Le gnome couvert de suie vous montre ses cartes anciennes, couvertes de cercles et de flèches.",
@@ -3972,6 +7335,342 @@
             {
               "type": "provisions",
               "value": 1
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "phase",
+              "operator": "eq",
+              "value": 6
+            },
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 0
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 4
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "phase",
+              "operator": "eq",
+              "value": 6
+            },
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 1
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 4
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "phase",
+              "operator": "eq",
+              "value": 6
+            },
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 2
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 4
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 5
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "phase",
+              "operator": "eq",
+              "value": 6
+            },
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 3
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 5
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "phase",
+              "operator": "eq",
+              "value": 6
+            },
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 4
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 5
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "phase",
+              "operator": "eq",
+              "value": 6
+            },
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 5
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 5
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 5
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "phase",
+              "operator": "eq",
+              "value": 6
+            },
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 6
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 6
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "phase",
+              "operator": "eq",
+              "value": 6
+            },
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 7
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 6
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "phase",
+              "operator": "eq",
+              "value": 6
+            },
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 8
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 6
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 5
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "phase",
+              "operator": "eq",
+              "value": 6
+            },
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 9
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 7
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "phase",
+              "operator": "eq",
+              "value": 6
+            },
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 10
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 7
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "phase",
+              "operator": "eq",
+              "value": 6
+            },
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 11
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 7
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 5
             }
           ]
         }
@@ -4111,7 +7810,20 @@
           "label": "Combattre",
           "target": "a4_combat"
         }
-      ]
+      ],
+      "onEnter": [
+        {
+          "effects": [
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 5
+            }
+          ]
+        }
+      ],
+      "place": "halte2"
     },
     "a4_combat": {
       "title": "Les éclaireurs",
@@ -4124,12 +7836,29 @@
         "endurance": 6,
         "win": "a4_inc_fin",
         "lose": "mort"
-      }
+      },
+      "place": "halte2"
     },
     "a4_inc_fin": {
       "title": "Au matin",
       "category": "exploration",
       "onEnter": [
+        {
+          "effects": [
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 0
+            },
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 3
+            }
+          ]
+        },
         {
           "effects": [
             {
@@ -4147,7 +7876,8 @@
           "label": "Reprendre la route",
           "target": "a4_h3"
         }
-      ]
+      ],
+      "place": "halte2"
     },
     "a4_fin": {
       "title": "Brennefort en vue",
@@ -4158,12 +7888,35 @@
           "label": "Acte 5 : entrer dans Brennefort",
           "target": "a5_01"
         }
-      ]
+      ],
+      "onEnter": [
+        {
+          "effects": [
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 3
+            }
+          ]
+        }
+      ],
+      "place": "halte3"
     },
     "a5_01": {
       "title": "Acte 5 · Brennefort",
       "category": "exploration",
       "onEnter": [
+        {
+          "effects": [
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 4
+            }
+          ]
+        },
         {
           "effects": [
             {
@@ -4246,7 +7999,8 @@
           "label": "Aller réclamer votre prime",
           "target": "a5_02"
         }
-      ]
+      ],
+      "place": "brennefort"
     },
     "a5_02": {
       "title": "La prime",
@@ -4269,7 +8023,8 @@
           "label": "Rejoindre le conseil sur la place",
           "target": "a5_03"
         }
-      ]
+      ],
+      "place": "brennefort"
     },
     "a5_03": {
       "title": "Le conseil",
@@ -4284,7 +8039,8 @@
           "label": "Partir avec votre prime",
           "target": "a5_fuite"
         }
-      ]
+      ],
+      "place": "brennefort"
     },
     "a5_fuite": {
       "title": "La fumée",
@@ -4685,6 +8441,282 @@
               "value": 1
             }
           ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 0
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 4
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 1
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 4
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 2
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 4
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 5
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 3
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 5
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 4
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 5
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 5
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 5
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 5
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 6
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 6
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 7
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 6
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 8
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 6
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 5
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 9
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 7
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 10
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 7
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 11
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 7
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 5
+            }
+          ]
         }
       ],
       "text": "Vous restez. Personne ne sait quand la horde arrivera. Quelques jours, peut-être moins.\n\nIl y a tout à faire : soigner les malades, remplir les réserves, renforcer la palissade, repérer la horde, piéger les abords. Chaque tâche vous prendra une demi-journée ou une nuit. Vous ne pourrez pas tout faire, et ce que vous laisserez de côté ne s'arrangera pas tout seul.\n\nCertaines tâches avancent deux fois plus vite si vous avez l'aptitude ou l'allié qu'il faut.",
@@ -4693,7 +8725,8 @@
           "label": "Aller sur la place",
           "target": "a6_place"
         }
-      ]
+      ],
+      "place": "brennefort"
     },
     "a6_place": {
       "title": "La place de Brennefort",
@@ -4806,6 +8839,282 @@
               "key": "jour3",
               "operation": "set",
               "value": 1
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 0
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 4
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 1
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 4
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 2
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 4
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 5
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 3
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 5
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 4
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 5
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 5
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 5
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 5
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 6
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 6
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 7
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 6
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 8
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 6
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 5
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 9
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 7
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 10
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 7
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 11
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 7
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 5
             }
           ]
         }
@@ -5367,7 +9676,8 @@
             "value": 0
           }
         }
-      ]
+      ],
+      "place": "brennefort"
     },
     "a6_soin": {
       "title": "Le temple",
@@ -5388,7 +9698,286 @@
           "label": "Retourner sur la place",
           "target": "a6_place"
         }
-      ]
+      ],
+      "onEnter": [
+        {
+          "requires": [
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 0
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 4
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 1
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 4
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 2
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 4
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 5
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 3
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 5
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 4
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 5
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 5
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 5
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 5
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 6
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 6
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 7
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 6
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 8
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 6
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 5
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 9
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 7
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 10
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 7
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 11
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 7
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 5
+            }
+          ]
+        }
+      ],
+      "place": "brennefort"
     },
     "a6_vivres": {
       "title": "La chasse",
@@ -5409,7 +9998,286 @@
           "label": "Retourner sur la place",
           "target": "a6_place"
         }
-      ]
+      ],
+      "onEnter": [
+        {
+          "requires": [
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 0
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 4
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 1
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 4
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 2
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 4
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 5
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 3
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 5
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 4
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 5
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 5
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 5
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 5
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 6
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 6
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 7
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 6
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 8
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 6
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 5
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 9
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 7
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 10
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 7
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 11
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 7
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 5
+            }
+          ]
+        }
+      ],
+      "place": "brennefort"
     },
     "a6_palissade": {
       "title": "La palissade",
@@ -5430,7 +10298,286 @@
           "label": "Retourner sur la place",
           "target": "a6_place"
         }
-      ]
+      ],
+      "onEnter": [
+        {
+          "requires": [
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 0
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 4
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 1
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 4
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 2
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 4
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 5
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 3
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 5
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 4
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 5
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 5
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 5
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 5
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 6
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 6
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 7
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 6
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 8
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 6
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 5
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 9
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 7
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 10
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 7
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 11
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 7
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 5
+            }
+          ]
+        }
+      ],
+      "place": "brennefort"
     },
     "a6_reperage": {
       "title": "Le repérage",
@@ -5482,7 +10629,286 @@
           "label": "Retourner sur la place",
           "target": "a6_place"
         }
-      ]
+      ],
+      "onEnter": [
+        {
+          "requires": [
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 0
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 4
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 1
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 4
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 2
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 4
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 5
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 3
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 5
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 4
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 5
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 5
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 5
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 5
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 6
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 6
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 7
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 6
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 8
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 6
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 5
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 9
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 7
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 10
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 7
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 11
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 7
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 5
+            }
+          ]
+        }
+      ],
+      "place": "brennefort"
     },
     "a6_pieges": {
       "title": "Les pièges",
@@ -5511,7 +10937,286 @@
           "label": "Retourner sur la place",
           "target": "a6_place"
         }
-      ]
+      ],
+      "onEnter": [
+        {
+          "requires": [
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 0
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 4
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 1
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 4
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 2
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 4
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 5
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 3
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 5
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 4
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 5
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 5
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 5
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 5
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 6
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 6
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 7
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 6
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 8
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 6
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 5
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 9
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 7
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 10
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 7
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "requires": [
+            {
+              "stat": "creneau",
+              "operator": "eq",
+              "value": 11
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "set",
+              "value": 7
+            },
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 5
+            }
+          ]
+        }
+      ],
+      "place": "brennefort"
     },
     "a6_lien": {
       "title": "Avec qui ?",
@@ -5729,12 +11434,23 @@
           "label": "Finalement, retourner sur la place",
           "target": "a6_place"
         }
-      ]
+      ],
+      "place": "brennefort"
     },
     "a7_01": {
       "title": "Acte 7 · La nuit des torches",
       "category": "decision",
       "onEnter": [
+        {
+          "effects": [
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 5
+            }
+          ]
+        },
         {
           "effects": [
             {
@@ -6104,7 +11820,8 @@
             }
           ]
         }
-      ]
+      ],
+      "place": "brennefort"
     },
     "a7_t1_porte": {
       "title": "La porte",
@@ -6211,7 +11928,8 @@
           "label": "Le deuxième assaut",
           "target": "a7_t2"
         }
-      ]
+      ],
+      "place": "brennefort"
     },
     "a7_t1_rempart": {
       "title": "Le rempart",
@@ -6318,7 +12036,8 @@
           "label": "Le deuxième assaut",
           "target": "a7_t2"
         }
-      ]
+      ],
+      "place": "brennefort"
     },
     "a7_t1_temple": {
       "title": "Le temple",
@@ -6425,7 +12144,8 @@
           "label": "Le deuxième assaut",
           "target": "a7_t2"
         }
-      ]
+      ],
+      "place": "brennefort"
     },
     "a7_t2": {
       "title": "Le deuxième assaut",
@@ -6452,7 +12172,8 @@
           "label": "Éteindre l'incendie de la halle",
           "target": "a7_t2_halle"
         }
-      ]
+      ],
+      "place": "brennefort"
     },
     "a7_t2_ouest": {
       "title": "La palissade ouest",
@@ -6516,7 +12237,8 @@
           "label": "Continuer",
           "target": "a7_bilan"
         }
-      ]
+      ],
+      "place": "brennefort"
     },
     "a7_t2_brannoc": {
       "title": "La tour sud",
@@ -6595,7 +12317,8 @@
           "label": "Continuer",
           "target": "a7_bilan"
         }
-      ]
+      ],
+      "place": "brennefort"
     },
     "a7_t2_halle": {
       "title": "La halle",
@@ -6687,7 +12410,8 @@
           "label": "Continuer",
           "target": "a7_bilan"
         }
-      ]
+      ],
+      "place": "brennefort"
     },
     "a7_bilan": {
       "title": "Avant l'aube",
@@ -6712,7 +12436,8 @@
             "value": 3
           }
         }
-      ]
+      ],
+      "place": "brennefort"
     },
     "a7_chute": {
       "title": "La chute de Brennefort",
@@ -6723,7 +12448,8 @@
           "label": "Continuer",
           "target": "mort"
         }
-      ]
+      ],
+      "place": "brennefort"
     },
     "a7_t3": {
       "title": "Le Chef au Masque de Fer",
@@ -6808,7 +12534,8 @@
             }
           ]
         }
-      ]
+      ],
+      "place": "brennefort"
     },
     "a7_chef_faible": {
       "title": "Le duel",
@@ -6821,7 +12548,8 @@
         "endurance": 8,
         "win": "a8_01",
         "lose": "mort"
-      }
+      },
+      "place": "brennefort"
     },
     "a7_chef": {
       "title": "Le duel",
@@ -6834,7 +12562,8 @@
         "endurance": 10,
         "win": "a8_01",
         "lose": "mort"
-      }
+      },
+      "place": "brennefort"
     },
     "a7_chef_fort": {
       "title": "Le duel",
@@ -6847,12 +12576,29 @@
         "endurance": 12,
         "win": "a8_01",
         "lose": "mort"
-      }
+      },
+      "place": "brennefort"
     },
     "a8_01": {
       "title": "Acte 8 · L'aube",
       "category": "exploration",
       "onEnter": [
+        {
+          "effects": [
+            {
+              "type": "stat",
+              "key": "heure",
+              "operation": "set",
+              "value": 0
+            },
+            {
+              "type": "stat",
+              "key": "jour",
+              "operation": "add",
+              "value": 1
+            }
+          ]
+        },
         {
           "requires": [
             {
@@ -6953,7 +12699,8 @@
           "label": "Continuer",
           "target": "a8_02"
         }
-      ]
+      ],
+      "place": "brennefort"
     },
     "a8_02": {
       "title": "La suite de la route",
@@ -6969,7 +12716,8 @@
           },
           "text": "Fennick vous rattrape au moment du départ. « L'un lie, l'autre délie. J'y ai repensé toute la nuit. Je crois que quelqu'un a déjà porté les deux. »"
         }
-      ]
+      ],
+      "place": "brennefort"
     }
   }
 }
